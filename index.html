@@ -1,0 +1,2007 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OceanGate Tech Academy - Empowering Digital Innovators</title>
+    <!-- SEO Optimization Meta Tags -->
+    <meta name="description" content="OceanGate Tech Academy provides world-class hands-on technology education. Join our courses and bootcamps to become job-ready with practical digital skills.">
+    <meta name="keywords" content="Tech Academy, Coding Bootcamp, Web Development, Cyber Security, Data Analysis, AI, Lagos Tech Training, Africa Tech Academy">
+    <meta property="og:title" content="OceanGate Tech Academy | Empowering Digital Innovators">
+    <meta property="og:description" content="Empowering the Next Generation of Digital Innovators with industry-relevant skills.">
+    <meta property="og:type" content="website">
+    
+    <!-- External Typography & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#0066CC',
+                        secondary: '#00AEEF',
+                        accent: '#FF9800',
+                        darkBg: '#121212',
+                        darkCard: '#1E1E1E',
+                    },
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Custom CSS Styles for Custom Animations -->
+    <style>
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #0066CC;
+            border-radius: 4px;
+        }
+        .active-nav {
+            color: #00AEEF !important;
+            border-bottom: 2px solid #00AEEF;
+        }
+        /* Page transition animation */
+        .fade-in-section {
+            animation: fadeIn 0.4s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Custom dynamic ripple */
+        .ripple {
+            position: relative;
+            overflow: hidden;
+        }
+        /* Base overlay styles */
+        .shimmer {
+            background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.15) 50%, rgba(255,255,255,0) 100%);
+            background-size: 200% 100%;
+            animation: loading-shimmer 1.5s infinite;
+        }
+        @keyframes loading-shimmer {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-[#0B0F19] dark:text-slate-100 transition-colors duration-300 font-sans flex flex-col min-h-screen">
+
+    <!-- Loading Screen Overlay -->
+    <div id="loader-screen" class="fixed inset-0 bg-slate-900 z-[9999] flex flex-col justify-center items-center text-white transition-opacity duration-500">
+        <div class="relative w-24 h-24 mb-4">
+            <div class="absolute inset-0 rounded-full border-4 border-t-primary border-r-secondary border-b-transparent border-l-transparent animate-spin"></div>
+            <div class="absolute inset-2 rounded-full border-4 border-t-transparent border-r-transparent border-b-accent border-l-primary animate-pulse"></div>
+        </div>
+        <h2 class="font-display text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-primary to-secondary">OceanGate</h2>
+        <p class="text-xs text-slate-400 tracking-widest mt-1">TECH ACADEMY</p>
+    </div>
+
+    <!-- Global Header -->
+    <header class="sticky top-0 z-50 w-full bg-white/90 dark:bg-[#0B0F19]/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between h-20">
+            <!-- Brand Logo -->
+            <a href="#home" class="flex items-center space-x-3 cursor-pointer">
+                <div class="w-10 h-10 bg-gradient-to-br from-primary to-secondary rounded-xl flex items-center justify-center text-white font-extrabold text-xl shadow-lg shadow-primary/20">
+                    O
+                </div>
+                <div>
+                    <span class="font-display text-xl font-extrabold tracking-tight text-slate-900 dark:text-white">OceanGate</span>
+                    <span class="block text-[10px] font-bold text-secondary tracking-widest uppercase -mt-1">Tech Academy</span>
+                </div>
+            </a>
+
+            <!-- Desktop Sticky Navigation Link Menu -->
+            <nav class="hidden lg:flex items-center space-x-6 text-sm font-semibold text-slate-600 dark:text-slate-300">
+                <a href="#home" class="nav-item hover:text-primary dark:hover:text-secondary py-2 transition-all">Home</a>
+                <a href="#about" class="nav-item hover:text-primary dark:hover:text-secondary py-2 transition-all">About</a>
+                <a href="#courses" class="nav-item hover:text-primary dark:hover:text-secondary py-2 transition-all">Courses</a>
+                <a href="#bootcamps" class="nav-item hover:text-primary dark:hover:text-secondary py-2 transition-all">Bootcamps</a>
+                <a href="#corporate" class="nav-item hover:text-primary dark:hover:text-secondary py-2 transition-all">Corporate</a>
+                <a href="#projects" class="nav-item hover:text-primary dark:hover:text-secondary py-2 transition-all">Projects</a>
+                <a href="#gallery" class="nav-item hover:text-primary dark:hover:text-secondary py-2 transition-all">Gallery</a>
+                <a href="#pricing" class="nav-item hover:text-primary dark:hover:text-secondary py-2 transition-all">Pricing</a>
+                <a href="#blog" class="nav-item hover:text-primary dark:hover:text-secondary py-2 transition-all">Blog</a>
+                <a href="#faq" class="nav-item hover:text-primary dark:hover:text-secondary py-2 transition-all">FAQs</a>
+                <a href="#contact" class="nav-item hover:text-primary dark:hover:text-secondary py-2 transition-all">Contact</a>
+            </nav>
+
+            <!-- Navigation Actions -->
+            <div class="hidden lg:flex items-center space-x-4">
+                <!-- Portal Redirect -->
+                <a href="#portal" class="text-sm font-medium hover:text-primary dark:text-slate-200 flex items-center space-x-1">
+                    <i class="fa-solid fa-user-graduate"></i>
+                    <span>Portal</span>
+                </a>
+                <!-- Dark Mode Toggle Button -->
+                <button id="theme-toggle" class="p-2.5 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-all" aria-label="Toggle Theme">
+                    <i id="theme-icon" class="fa-solid fa-moon"></i>
+                </button>
+                <a href="#admission" class="bg-gradient-to-r from-primary to-secondary text-white hover:opacity-95 px-5 py-2.5 rounded-xl text-sm font-bold shadow-md shadow-primary/20 transition-all flex items-center space-x-1">
+                    <span>Apply Now</span>
+                    <i class="fa-solid fa-paper-plane text-xs"></i>
+                </a>
+            </div>
+
+            <!-- Mobile Hamburger Button -->
+            <div class="flex items-center space-x-3 lg:hidden">
+                <button id="mobile-theme-toggle" class="p-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">
+                    <i id="mobile-theme-icon" class="fa-solid fa-moon"></i>
+                </button>
+                <button id="hamburger-menu" class="p-2 rounded-lg text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 focus:outline-none" aria-label="Open Menu">
+                    <i class="fa-solid fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Mobile Dropdown Navigation Panel -->
+        <div id="mobile-nav" class="hidden lg:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0B0F19] transition-all max-h-[80vh] overflow-y-auto">
+            <div class="px-4 py-4 space-y-3">
+                <a href="#home" class="mobile-nav-item block px-3 py-2 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200">Home</a>
+                <a href="#about" class="mobile-nav-item block px-3 py-2 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200">About</a>
+                <a href="#courses" class="mobile-nav-item block px-3 py-2 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200">Courses</a>
+                <a href="#bootcamps" class="mobile-nav-item block px-3 py-2 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200">Bootcamps</a>
+                <a href="#corporate" class="mobile-nav-item block px-3 py-2 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200">Corporate</a>
+                <a href="#projects" class="mobile-nav-item block px-3 py-2 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200">Projects</a>
+                <a href="#gallery" class="mobile-nav-item block px-3 py-2 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200">Gallery</a>
+                <a href="#pricing" class="mobile-nav-item block px-3 py-2 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200">Pricing</a>
+                <a href="#blog" class="mobile-nav-item block px-3 py-2 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200">Blog</a>
+                <a href="#faq" class="mobile-nav-item block px-3 py-2 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200">FAQs</a>
+                <a href="#contact" class="mobile-nav-item block px-3 py-2 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200">Contact</a>
+                <a href="#admission" class="mobile-nav-item block px-3 py-2 rounded-lg bg-primary/10 text-primary dark:text-secondary font-bold text-center">Admission Application</a>
+                <a href="#portal" class="mobile-nav-item block px-3 py-2 rounded-lg bg-secondary/10 text-secondary font-bold text-center">Student Portal</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Global Toast Alert Banner -->
+    <div id="toast-container" class="fixed top-24 right-4 z-[999] flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- MAIN INTERACTIVE SPA ROUTER STAGE -->
+    <main class="flex-grow">
+
+        <!-- 1. HOME SCREEN SECTION -->
+        <section id="view-home" class="view-panel fade-in-section">
+            <!-- Full Screen Hero Section -->
+            <div class="relative min-h-[90vh] flex items-center overflow-hidden bg-gradient-to-b from-slate-100 via-white to-slate-50 dark:from-[#0B0F19] dark:via-[#101626] dark:to-[#0B0F19] py-16 px-4">
+                <div class="absolute -top-40 -right-40 w-96 h-96 bg-primary/10 rounded-full blur-3xl"></div>
+                <div class="absolute bottom-10 -left-20 w-80 h-80 bg-secondary/10 rounded-full blur-3xl"></div>
+                
+                <div class="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-2 gap-12 items-center relative z-10">
+                    <div>
+                        <div class="inline-flex items-center space-x-2 bg-primary/10 dark:bg-primary/20 text-primary dark:text-secondary px-4 py-2 rounded-full mb-6 border border-primary/20">
+                            <span class="flex h-2.5 w-2.5 relative">
+                                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-secondary opacity-75"></span>
+                                <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-secondary"></span>
+                            </span>
+                            <span class="text-xs font-bold uppercase tracking-wider">Admission Open for 2026 Session</span>
+                        </div>
+                        
+                        <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-none">
+                            Become Job-Ready with <br class="hidden sm:inline">
+                            <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary via-secondary to-accent">
+                                Practical Digital Skills
+                            </span>
+                        </h1>
+                        
+                        <p class="mt-6 text-base sm:text-lg text-slate-600 dark:text-slate-300 max-w-xl leading-relaxed">
+                            OceanGate Tech Academy provides practical, hands-on technology education designed to prepare students for today's digital economy. Learn from experienced instructors, complete real-world projects, earn industry-recognized certificates, and build successful careers in technology.
+                        </p>
+                        
+                        <div class="mt-8 flex flex-col sm:flex-row gap-4">
+                            <a href="#admission" class="inline-flex items-center justify-center bg-gradient-to-r from-primary to-secondary text-white font-bold px-8 py-4 rounded-xl shadow-lg shadow-primary/30 hover:shadow-primary/45 hover:scale-[1.02] active:scale-95 transition-all text-center">
+                                <span>Enroll Now</span>
+                                <i class="fa-solid fa-arrow-trend-up ml-2"></i>
+                            </a>
+                            <a href="#courses" class="inline-flex items-center justify-center bg-white dark:bg-slate-800 text-slate-800 dark:text-white border border-slate-200 dark:border-slate-700 font-semibold px-8 py-4 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-700 transition-all text-center">
+                                <span>Explore Courses</span>
+                                <i class="fa-solid fa-magnifying-glass ml-2 text-slate-400"></i>
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <!-- Dynamic Visual Dashboard Illustration Mockup -->
+                    <div class="relative flex justify-center">
+                        <div class="w-full max-w-lg aspect-video rounded-3xl bg-slate-200 dark:bg-slate-800 overflow-hidden shadow-2xl relative border-4 border-slate-100 dark:border-slate-700">
+                            <!-- Simulated Code Editor Canvas inside UI -->
+                            <div class="bg-slate-900 text-emerald-400 font-mono text-[11px] p-4 h-full overflow-hidden leading-relaxed">
+                                <div class="flex items-center space-x-2 border-b border-slate-800 pb-2 mb-2">
+                                    <div class="w-2.5 h-2.5 rounded-full bg-red-500"></div>
+                                    <div class="w-2.5 h-2.5 rounded-full bg-yellow-500"></div>
+                                    <div class="w-2.5 h-2.5 rounded-full bg-green-500"></div>
+                                    <span class="text-slate-500 ml-2">student.js - OceanGate</span>
+                                </div>
+                                <p class="text-indigo-400">// Dynamic Admission Processing System</p>
+                                <p><span class="text-pink-500">const</span> academy = <span class="text-yellow-300">"OceanGate Tech Academy"</span>;</p>
+                                <p><span class="text-pink-500">const</span> student = { name: <span class="text-yellow-300">"Prospective Innovator"</span>, focus: <span class="text-yellow-300">"AI & Coding"</span> };</p>
+                                <p><span class="text-pink-500">function</span> launchCareer(student) {</p>
+                                <p class="pl-4">console.log(<span class="text-yellow-300">`Transforming standard skills to elite dynamic coding levels...`</span>);</p>
+                                <p class="pl-4 text-pink-500">return <span class="text-white">true;</span></p>
+                                <p>}</p>
+                                <p><span class="text-teal-400">launchCareer(student);</span></p>
+                                <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-slate-950 p-4 flex justify-between items-center text-white">
+                                    <span class="text-xs text-slate-400"><i class="fa-solid fa-user-group text-secondary mr-2"></i>Live Cohort Status</span>
+                                    <span class="text-xs bg-emerald-500 text-slate-950 font-bold px-2.5 py-0.5 rounded-full">ACTIVE</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Animated Statistics Grid Section -->
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-10 relative z-20">
+                <div class="bg-white dark:bg-slate-800 rounded-3xl p-8 shadow-xl border border-slate-200 dark:border-slate-700 grid grid-cols-2 md:grid-cols-4 gap-8 divide-y-2 md:divide-y-0 md:divide-x divide-slate-100 dark:divide-slate-700">
+                    <div class="text-center md:px-4 py-2">
+                        <span class="block text-4xl sm:text-5xl font-extrabold text-primary font-display" data-target="1000">1000+</span>
+                        <span class="text-slate-500 dark:text-slate-400 text-xs sm:text-sm font-semibold mt-1 block">Students Trained</span>
+                    </div>
+                    <div class="text-center md:px-4 py-2 pt-6 md:pt-2">
+                        <span class="block text-4xl sm:text-5xl font-extrabold text-secondary font-display" data-target="30">30+</span>
+                        <span class="text-slate-500 dark:text-slate-400 text-xs sm:text-sm font-semibold mt-1 block">Professional Courses</span>
+                    </div>
+                    <div class="text-center md:px-4 py-2 pt-6 md:pt-2">
+                        <span class="block text-4xl sm:text-5xl font-extrabold text-accent font-display" data-target="95">95%</span>
+                        <span class="text-slate-500 dark:text-slate-400 text-xs sm:text-sm font-semibold mt-1 block">Student Satisfaction</span>
+                    </div>
+                    <div class="text-center md:px-4 py-2 pt-6 md:pt-2">
+                        <span class="block text-4xl sm:text-5xl font-extrabold text-primary font-display" data-target="20">20+</span>
+                        <span class="text-slate-500 dark:text-slate-400 text-xs sm:text-sm font-semibold mt-1 block">Industry Projects</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Why Choose Us Grid Section -->
+            <div class="py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-16">
+                    <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white">Why Choose OceanGate?</h2>
+                    <p class="text-slate-600 dark:text-slate-300 mt-4 text-base">We stand out because our comprehensive, dynamic curriculum is rooted deeply in practical, experiential learning.</p>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Cards -->
+                    <div class="bg-white dark:bg-slate-800 rounded-2xl p-6 border border-slate-200 dark:border-slate-700 hover:scale-[1.03] transition-all">
+                        <div class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center text-primary text-xl mb-4"><i class="fa-solid fa-chalkboard-user"></i></div>
+                        <h3 class="font-semibold text-lg text-slate-900 dark:text-white mb-2">Experienced Instructors</h3>
+                        <p class="text-sm text-slate-600 dark:text-slate-300">Learn directly from seasoned software architects, network specialists, and elite design leaders.</p>
+                    </div>
+                    <div class="bg-white dark:bg-slate-800 rounded-2xl p-6 border border-slate-200 dark:border-slate-700 hover:scale-[1.03] transition-all">
+                        <div class="w-12 h-12 bg-secondary/10 rounded-xl flex items-center justify-center text-secondary text-xl mb-4"><i class="fa-solid fa-laptop-code"></i></div>
+                        <h3 class="font-semibold text-lg text-slate-900 dark:text-white mb-2">Practical Learning</h3>
+                        <p class="text-sm text-slate-600 dark:text-slate-300">Skip deep theory slides. Code instantly, config servers, and perform penetration tests in real sandbox environments.</p>
+                    </div>
+                    <div class="bg-white dark:bg-slate-800 rounded-2xl p-6 border border-slate-200 dark:border-slate-700 hover:scale-[1.03] transition-all">
+                        <div class="w-12 h-12 bg-accent/10 rounded-xl flex items-center justify-center text-accent text-xl mb-4"><i class="fa-solid fa-folder-open"></i></div>
+                        <h3 class="font-semibold text-lg text-slate-900 dark:text-white mb-2">Live Projects</h3>
+                        <p class="text-sm text-slate-600 dark:text-slate-300">Graduate with a beautiful personal developer portfolio showcasing real production systems deployed live.</p>
+                    </div>
+                    <div class="bg-white dark:bg-slate-800 rounded-2xl p-6 border border-slate-200 dark:border-slate-700 hover:scale-[1.03] transition-all">
+                        <div class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center text-primary text-xl mb-4"><i class="fa-solid fa-award"></i></div>
+                        <h3 class="font-semibold text-lg text-slate-900 dark:text-white mb-2">Industry Certifications</h3>
+                        <p class="text-sm text-slate-600 dark:text-slate-300">Earn certified credentials aligned directly with top global standards and recognized corporate hiring teams.</p>
+                    </div>
+                    <div class="bg-white dark:bg-slate-800 rounded-2xl p-6 border border-slate-200 dark:border-slate-700 hover:scale-[1.03] transition-all">
+                        <div class="w-12 h-12 bg-secondary/10 rounded-xl flex items-center justify-center text-secondary text-xl mb-4"><i class="fa-solid fa-calendar-days"></i></div>
+                        <h3 class="font-semibold text-lg text-slate-900 dark:text-white mb-2">Flexible Class Modes</h3>
+                        <p class="text-sm text-slate-600 dark:text-slate-300">Pick from our hybrid learning setups including fully interactive remote lessons, weekend courses, or physical workspaces.</p>
+                    </div>
+                    <div class="bg-white dark:bg-slate-800 rounded-2xl p-6 border border-slate-200 dark:border-slate-700 hover:scale-[1.03] transition-all">
+                        <div class="w-12 h-12 bg-accent/10 rounded-xl flex items-center justify-center text-accent text-xl mb-4"><i class="fa-solid fa-handshake-angle"></i></div>
+                        <h3 class="font-semibold text-lg text-slate-900 dark:text-white mb-2">Career Mentorship</h3>
+                        <p class="text-sm text-slate-600 dark:text-slate-300">Receive custom profile guidance, interview preparation bootcamps, and resume optimizations.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Learning Options Segment -->
+            <div class="py-16 bg-slate-100 dark:bg-slate-900/60">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="text-center mb-12">
+                        <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">Our Learning Formats</h2>
+                        <p class="text-slate-500 mt-2">Tailor your education to match your schedule and location perfectly.</p>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+                        <div class="bg-white dark:bg-slate-800 p-6 rounded-2xl text-center shadow-sm">
+                            <span class="text-3xl text-primary mb-3 block"><i class="fa-solid fa-house-laptop"></i></span>
+                            <h4 class="font-bold text-slate-900 dark:text-white">Online Classes</h4>
+                            <p class="text-xs text-slate-500 mt-2">Live interactive zoom workspaces & cloud sandboxes.</p>
+                        </div>
+                        <div class="bg-white dark:bg-slate-800 p-6 rounded-2xl text-center shadow-sm">
+                            <span class="text-3xl text-secondary mb-3 block"><i class="fa-solid fa-building-columns"></i></span>
+                            <h4 class="font-bold text-slate-900 dark:text-white">Physical Campus</h4>
+                            <p class="text-xs text-slate-500 mt-2">Festac Town Lagos hub equipped with modern high-speed labs.</p>
+                        </div>
+                        <div class="bg-white dark:bg-slate-800 p-6 rounded-2xl text-center shadow-sm">
+                            <span class="text-3xl text-accent mb-3 block"><i class="fa-solid fa-business-time"></i></span>
+                            <h4 class="font-bold text-slate-900 dark:text-white">Weekend/Evening</h4>
+                            <p class="text-xs text-slate-500 mt-2">Tailored formats suited perfectly for busy working corporate professionals.</p>
+                        </div>
+                        <div class="bg-white dark:bg-slate-800 p-6 rounded-2xl text-center shadow-sm">
+                            <span class="text-3xl text-primary mb-3 block"><i class="fa-solid fa-child-reaching"></i></span>
+                            <h4 class="font-bold text-slate-900 dark:text-white">Kids Coding</h4>
+                            <p class="text-xs text-slate-500 mt-2">Highly-gamified creative curricula for scratch and micro-controllers.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. ABOUT US SECTION -->
+        <section id="view-about" class="view-panel hidden fade-in-section py-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-primary">WHO WE ARE</span>
+                        <h2 class="font-display text-4xl font-extrabold text-slate-900 dark:text-white mt-2">OceanGate Tech Academy</h2>
+                        <p class="mt-6 text-slate-600 dark:text-slate-300 leading-relaxed">
+                            OceanGate Tech Academy is Africa’s leading practical technology training institute committed to empowering students, entrepreneurs, graduates, professionals, and businesses with highly in-demand digital skills.
+                        </p>
+                        <p class="mt-4 text-slate-600 dark:text-slate-300 leading-relaxed">
+                            Our academy focus on creating real engineers, developers, and system designers. Our comprehensive physical lab environments in Lagos, coupled with real-time digital access networks, make advanced skills approachable for everyone.
+                        </p>
+                        
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 mt-8">
+                            <div class="p-5 rounded-2xl bg-slate-100 dark:bg-slate-800">
+                                <h3 class="font-bold text-lg text-primary flex items-center mb-2">
+                                    <i class="fa-solid fa-bullseye mr-2"></i> Our Mission
+                                </h3>
+                                <p class="text-xs text-slate-500 dark:text-slate-400">
+                                    To bridge the digital skills gap by providing affordable, high-quality, practical, and highly relevant technology education.
+                                </p>
+                            </div>
+                            <div class="p-5 rounded-2xl bg-slate-100 dark:bg-slate-800">
+                                <h3 class="font-bold text-lg text-secondary flex items-center mb-2">
+                                    <i class="fa-solid fa-eye mr-2"></i> Our Vision
+                                </h3>
+                                <p class="text-xs text-slate-500 dark:text-slate-400">
+                                    To become Africa's premier academy launching millions of world-class digital professionals onto the global stage.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-gradient-to-tr from-primary/20 via-slate-100 to-secondary/20 dark:from-slate-900 dark:via-slate-800 dark:to-slate-900 p-8 rounded-3xl border border-slate-200 dark:border-slate-700 relative">
+                        <h3 class="font-display text-2xl font-bold text-slate-900 dark:text-white mb-6">Our Core Driving Values</h3>
+                        <div class="space-y-4">
+                            <div class="flex items-start space-x-4">
+                                <span class="bg-primary/20 p-2.5 rounded-xl text-primary text-sm font-bold block">01</span>
+                                <div>
+                                    <h4 class="font-bold text-slate-900 dark:text-white text-base">Uncompromising Innovation</h4>
+                                    <p class="text-xs text-slate-500 dark:text-slate-400">We keep updates rolling to stay parallel with absolute cutting edge state-of-art paradigms.</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start space-x-4">
+                                <span class="bg-secondary/20 p-2.5 rounded-xl text-secondary text-sm font-bold block">02</span>
+                                <div>
+                                    <h4 class="font-bold text-slate-900 dark:text-white text-base">Elite Excellence</h4>
+                                    <p class="text-xs text-slate-500 dark:text-slate-400">We support, guide, and hold our tech cohorts accountable to deliver master-class work.</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start space-x-4">
+                                <span class="bg-accent/20 p-2.5 rounded-xl text-accent text-sm font-bold block">03</span>
+                                <div>
+                                    <h4 class="font-bold text-slate-900 dark:text-white text-base">Pure Professional Integrity</h4>
+                                    <p class="text-xs text-slate-500 dark:text-slate-400">Honesty, transparent program operations, and student outcome trust represent our core.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. DETAILED COURSES CATALOG SECTION -->
+        <section id="view-courses" class="view-panel hidden fade-in-section py-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-12">
+                    <span class="text-xs font-bold uppercase tracking-wider text-primary">LEARN LIVE</span>
+                    <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white mt-1">Our Professional Courses</h2>
+                    <p class="text-slate-500 mt-2 text-sm">Select, configure and kickstart from our array of carefully refined modules matching your technical career path.</p>
+                </div>
+
+                <!-- Custom JavaScript Search & Filter Toolbar Controls -->
+                <div class="bg-white dark:bg-slate-800 p-6 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-700 mb-10 flex flex-col md:flex-row gap-4 items-center justify-between">
+                    <div class="relative w-full md:w-1/3">
+                        <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+                        <input id="course-search-input" type="text" placeholder="Search course database (e.g. Flutter, React)..." class="w-full bg-slate-50 dark:bg-[#161B26] border border-slate-200 dark:border-slate-700 rounded-xl py-3 pl-11 pr-4 text-sm focus:outline-none focus:ring-2 focus:ring-primary text-slate-800 dark:text-slate-100">
+                    </div>
+                    <div class="flex flex-wrap items-center gap-4 w-full md:w-auto">
+                        <!-- Category Filter Dropdown -->
+                        <select id="filter-category" class="bg-slate-50 dark:bg-[#161B26] border border-slate-200 dark:border-slate-700 rounded-xl py-3 px-4 text-sm focus:outline-none focus:ring-2 focus:ring-primary text-slate-800 dark:text-slate-100">
+                            <option value="all">All Specialties</option>
+                            <option value="development">Software Development</option>
+                            <option value="data">Data Science & AI</option>
+                            <option value="design">UI/UX & Graphics</option>
+                            <option value="security">Cyber Security</option>
+                            <option value="marketing">Digital Marketing & SEO</option>
+                            <option value="kids">Kids Coding Program</option>
+                            <option value="hardware">Hardware & Core Tech</option>
+                        </select>
+                        <!-- Level Filter Dropdown -->
+                        <select id="filter-level" class="bg-slate-50 dark:bg-[#161B26] border border-slate-200 dark:border-slate-700 rounded-xl py-3 px-4 text-sm focus:outline-none focus:ring-2 focus:ring-primary text-slate-800 dark:text-slate-100">
+                            <option value="all">All Difficulty Levels</option>
+                            <option value="Beginner">Beginner</option>
+                            <option value="Intermediate">Intermediate</option>
+                            <option value="Advanced">Advanced</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Dynamic Reactive Cards Catalog Grid container -->
+                <div id="courses-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Populated dynamically via Javascript database loop -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. BOOTCAMPS VIEW PANEL -->
+        <section id="view-bootcamps" class="view-panel hidden fade-in-section py-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-16">
+                    <span class="text-xs font-bold uppercase tracking-wider text-secondary">INTENSIVE EXPEDITIONS</span>
+                    <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white mt-1">Immersive Tech Bootcamps</h2>
+                    <p class="text-slate-500 mt-2 text-sm">Ultra-fast track cohort learning. 12-24 weeks of intensive, daily commitment designed to guarantee job-readiness.</p>
+                </div>
+
+                <div id="bootcamp-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Bootcamps are rendered dynamically to guarantee robust custom WhatsApp payloads -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. CORPORATE TRAINING SECTION -->
+        <section id="view-corporate" class="view-panel hidden fade-in-section py-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-primary">B2B ENTERPRISE SOLUTIONS</span>
+                        <h2 class="font-display text-4xl font-extrabold text-slate-900 dark:text-white mt-2">Scale Your Workforce Performance</h2>
+                        <p class="mt-6 text-slate-600 dark:text-slate-300 leading-relaxed">
+                            OceanGate Tech Academy equips corporate organizations, government institutions, and businesses with highly optimized custom technical training. Elevate your system resilience, analytical speed, and AI readiness.
+                        </p>
+                        
+                        <div class="space-y-4 mt-8">
+                            <div class="flex items-center space-x-3">
+                                <span class="w-6 h-6 rounded-full bg-emerald-100 dark:bg-emerald-950 flex items-center justify-center text-emerald-500 text-xs"><i class="fa-solid fa-check"></i></span>
+                                <span class="font-semibold text-slate-700 dark:text-slate-200 text-sm">Staff ICT Optimization & Automation</span>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <span class="w-6 h-6 rounded-full bg-emerald-100 dark:bg-emerald-950 flex items-center justify-center text-emerald-500 text-xs"><i class="fa-solid fa-check"></i></span>
+                                <span class="font-semibold text-slate-700 dark:text-slate-200 text-sm">Enterprise Cyber Security Auditing & Awareness</span>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <span class="w-6 h-6 rounded-full bg-emerald-100 dark:bg-emerald-950 flex items-center justify-center text-emerald-500 text-xs"><i class="fa-solid fa-check"></i></span>
+                                <span class="font-semibold text-slate-700 dark:text-slate-200 text-sm">Interactive Business Analytics with Power BI & Data Engine</span>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <span class="w-6 h-6 rounded-full bg-emerald-100 dark:bg-emerald-950 flex items-center justify-center text-emerald-500 text-xs"><i class="fa-solid fa-check"></i></span>
+                                <span class="font-semibold text-slate-700 dark:text-slate-200 text-sm">Modern Artificial Intelligence & Generative Tool integration</span>
+                            </div>
+                        </div>
+
+                        <div class="mt-8 flex gap-4">
+                            <button onclick="triggerWhatsAppCustom('Corporate Team Training RFP')" class="bg-gradient-to-r from-primary to-secondary text-white font-bold px-6 py-3.5 rounded-xl text-sm shadow hover:opacity-90 transition-all flex items-center space-x-2">
+                                <i class="fa-brands fa-whatsapp"></i>
+                                <span>Register Team Now</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Beautiful Interactive Proposal Request Form -->
+                    <div class="bg-white dark:bg-slate-800 p-8 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-xl">
+                        <h3 class="font-display text-xl font-bold text-slate-900 dark:text-white mb-6">Request Customized Corporate Proposal</h3>
+                        <form id="corporate-proposal-form" onsubmit="handleCorporateProposal(event)" class="space-y-4">
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-400 uppercase mb-2">Company Name</label>
+                                <input required type="text" placeholder="e.g. Apex Global Ltd" class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl py-3 px-4 text-sm text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-primary">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-400 uppercase mb-2">Official Email Address</label>
+                                <input required type="email" placeholder="e.g. hr@apexgl.com" class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl py-3 px-4 text-sm text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-primary">
+                            </div>
+                            <div class="grid grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-400 uppercase mb-2">Key Training Target</label>
+                                    <select required class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl py-3 px-4 text-sm text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-primary">
+                                        <option>AI for Business</option>
+                                        <option>Data Analytics</option>
+                                        <option>Cyber Security</option>
+                                        <option>Staff Automation</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-400 uppercase mb-2">Estimated Size</label>
+                                    <input required type="number" placeholder="e.g. 15" class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl py-3 px-4 text-sm text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-primary">
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-400 uppercase mb-2">Describe Objectives</label>
+                                <textarea required rows="3" placeholder="We need our marketing and risk team trained..." class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl py-3 px-4 text-sm text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-primary"></textarea>
+                            </div>
+                            <button type="submit" class="w-full bg-slate-900 hover:bg-slate-950 dark:bg-primary dark:hover:bg-primary/95 text-white font-bold py-4 rounded-xl text-sm transition-all shadow-md">
+                                Submit Corporate Training Request
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. STUDENT PORTFOLIO PROJECTS PANEL -->
+        <section id="view-projects" class="view-panel hidden fade-in-section py-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-12">
+                    <span class="text-xs font-bold uppercase tracking-wider text-accent">REAL OUTCOMES</span>
+                    <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white mt-1">Excellent Student Projects</h2>
+                    <p class="text-slate-500 mt-2 text-sm">We gauge our absolute success by what our amazing tech cohorts build during their intensive sprints.</p>
+                </div>
+
+                <!-- Portfolio Filters -->
+                <div class="flex flex-wrap justify-center gap-3 mb-10">
+                    <button class="project-filter-btn px-5 py-2.5 rounded-full text-xs font-bold transition-all bg-primary text-white" data-filter="all">All Ecosystems</button>
+                    <button class="project-filter-btn px-5 py-2.5 rounded-full text-xs font-bold transition-all bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300" data-filter="web">Web Apps</button>
+                    <button class="project-filter-btn px-5 py-2.5 rounded-full text-xs font-bold transition-all bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300" data-filter="mobile">Mobile Apps</button>
+                    <button class="project-filter-btn px-5 py-2.5 rounded-full text-xs font-bold transition-all bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300" data-filter="uiux">UI/UX Design</button>
+                    <button class="project-filter-btn px-5 py-2.5 rounded-full text-xs font-bold transition-all bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300" data-filter="security">Cyber Security</button>
+                </div>
+
+                <div id="projects-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Loaded via JavaScript Database array loop -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. ACADEMY GALLERY SECTION -->
+        <section id="view-gallery" class="view-panel hidden fade-in-section py-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-12">
+                    <span class="text-xs font-bold uppercase tracking-wider text-primary">CAMPUS ATMOSPHERE</span>
+                    <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white mt-1">OceanGate Academy Highlights</h2>
+                    <p class="text-slate-500 mt-2 text-sm">Tour our state-of-the-art interactive labs, graduation events, and hackathon workspaces.</p>
+                </div>
+
+                <!-- Gallery Category Filters -->
+                <div class="flex flex-wrap justify-center gap-3 mb-10">
+                    <button class="gallery-filter-btn px-5 py-2 rounded-full text-xs font-bold transition-all bg-primary text-white" data-filter="all">All Captured</button>
+                    <button class="gallery-filter-btn px-5 py-2 rounded-full text-xs font-bold transition-all bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300" data-filter="labs">Classroom Labs</button>
+                    <button class="gallery-filter-btn px-5 py-2 rounded-full text-xs font-bold transition-all bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300" data-filter="events">Graduation Days</button>
+                    <button class="gallery-filter-btn px-5 py-2 rounded-full text-xs font-bold transition-all bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300" data-filter="hackathons">Hackathons</button>
+                </div>
+
+                <!-- Dynamic Grid elements -->
+                <div id="gallery-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Dynamic Gallery SVG Art placeholdered elements mapped natively below -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 8. PROGRAM PRICING PLAN SECTION -->
+        <section id="view-pricing" class="view-panel hidden fade-in-section py-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-16">
+                    <span class="text-xs font-bold uppercase tracking-wider text-accent">CHOOSE ADMISSION TIER</span>
+                    <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white mt-1">Flexible Admission Pricing Plans</h2>
+                    <p class="text-slate-500 mt-2 text-sm">Select a learning program and payment level perfectly custom suited for your personal career development.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-stretch">
+                    <!-- Starter Card -->
+                    <div class="bg-white dark:bg-slate-800 p-8 rounded-3xl border border-slate-200 dark:border-slate-700 flex flex-col justify-between hover:scale-[1.02] transition-all">
+                        <div>
+                            <span class="text-xs font-extrabold uppercase tracking-widest text-primary">Starter Pack</span>
+                            <h3 class="font-display text-3xl font-extrabold text-slate-900 dark:text-white mt-2">₦120,000</h3>
+                            <p class="text-xs text-slate-400 mt-1">Perfect for single standalone core skills</p>
+                            <hr class="my-6 border-slate-200 dark:border-slate-700">
+                            <ul class="space-y-3 text-sm text-slate-600 dark:text-slate-300">
+                                <li><i class="fa-solid fa-circle-check text-primary mr-2"></i> 8 Weeks Course access</li>
+                                <li><i class="fa-solid fa-circle-check text-primary mr-2"></i> Online & Physical Labs access</li>
+                                <li><i class="fa-solid fa-circle-check text-primary mr-2"></i> 2 Complete Portfolio Projects</li>
+                                <li><i class="fa-solid fa-circle-check text-primary mr-2"></i> Standard Certificate of Completion</li>
+                                <li class="text-slate-400 line-through"><i class="fa-solid fa-circle-xmark mr-2"></i> 1-on-1 Direct Mentorship</li>
+                            </ul>
+                        </div>
+                        <button onclick="triggerWhatsAppCustom('Starter Pricing Plan')" class="w-full mt-8 bg-slate-100 hover:bg-slate-200 dark:bg-slate-700 dark:hover:bg-slate-600 text-slate-800 dark:text-white font-bold py-3 px-4 rounded-xl text-sm transition-all">
+                            Enroll Starter Tier
+                        </button>
+                    </div>
+
+                    <!-- Professional Card -->
+                    <div class="bg-white dark:bg-slate-800 p-8 rounded-3xl border-2 border-primary relative flex flex-col justify-between shadow-lg shadow-primary/15 hover:scale-[1.02] transition-all">
+                        <span class="absolute -top-4 right-6 bg-gradient-to-r from-primary to-secondary text-white font-bold text-[10px] uppercase tracking-widest px-3 py-1 rounded-full shadow">BEST SELLER</span>
+                        <div>
+                            <span class="text-xs font-extrabold uppercase tracking-widest text-secondary">Professional Cohort</span>
+                            <h3 class="font-display text-3xl font-extrabold text-slate-900 dark:text-white mt-2">₦250,000</h3>
+                            <p class="text-xs text-slate-400 mt-1">Full stack tracks & intensive career prep</p>
+                            <hr class="my-6 border-slate-200 dark:border-slate-700">
+                            <ul class="space-y-3 text-sm text-slate-600 dark:text-slate-300">
+                                <li><i class="fa-solid fa-circle-check text-secondary mr-2"></i> 12-16 Weeks Immersive Track</li>
+                                <li><i class="fa-solid fa-circle-check text-secondary mr-2"></i> Hybrid Learning Environments</li>
+                                <li><i class="fa-solid fa-circle-check text-secondary mr-2"></i> 5 Complex Interactive projects</li>
+                                <li><i class="fa-solid fa-circle-check text-secondary mr-2"></i> Verifiable Global Certificate</li>
+                                <li><i class="fa-solid fa-circle-check text-secondary mr-2"></i> Profile optimization & Mock Prep</li>
+                            </ul>
+                        </div>
+                        <button onclick="triggerWhatsAppCustom('Professional Pricing Plan')" class="w-full mt-8 bg-gradient-to-r from-primary to-secondary text-white font-bold py-3.5 px-4 rounded-xl text-sm transition-all shadow shadow-primary/20">
+                            Enroll Professional
+                        </button>
+                    </div>
+
+                    <!-- Premium Card -->
+                    <div class="bg-white dark:bg-slate-800 p-8 rounded-3xl border border-slate-200 dark:border-slate-700 flex flex-col justify-between hover:scale-[1.02] transition-all">
+                        <div>
+                            <span class="text-xs font-extrabold uppercase tracking-widest text-accent">Elite Enterprise Bundle</span>
+                            <h3 class="font-display text-3xl font-extrabold text-slate-900 dark:text-white mt-2">₦450,000</h3>
+                            <p class="text-xs text-slate-400 mt-1">Intensive multi-track VIP custom plan</p>
+                            <hr class="my-6 border-slate-200 dark:border-slate-700">
+                            <ul class="space-y-3 text-sm text-slate-600 dark:text-slate-300">
+                                <li><i class="fa-solid fa-circle-check text-accent mr-2"></i> Dual-Domain Immersive Tracks</li>
+                                <li><i class="fa-solid fa-circle-check text-accent mr-2"></i> Premium Physical Hot-desks</li>
+                                <li><i class="fa-solid fa-circle-check text-accent mr-2"></i> Custom-designed Senior Capstone</li>
+                                <li><i class="fa-solid fa-circle-check text-accent mr-2"></i> Unlimited Tech Career Counseling</li>
+                                <li><i class="fa-solid fa-circle-check text-accent mr-2"></i> 3-Months Internship Guarantee</li>
+                            </ul>
+                        </div>
+                        <button onclick="triggerWhatsAppCustom('Premium Pricing Plan')" class="w-full mt-8 bg-slate-900 hover:bg-slate-950 dark:bg-slate-750 dark:hover:bg-slate-700 text-white font-bold py-3 px-4 rounded-xl text-sm transition-all">
+                            Enroll Premium Elite
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 9. ACADEMY KNOWLEDGE HUB / BLOG -->
+        <section id="view-blog" class="view-panel hidden fade-in-section py-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-16">
+                    <span class="text-xs font-bold uppercase tracking-wider text-primary">OCEANGATE JOURNAL</span>
+                    <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white mt-1">Tech Trends & Academy News</h2>
+                    <p class="text-slate-500 mt-2 text-sm">Stay ahead with expert industry insights, AI updates, career blueprints, and tech breakthroughs.</p>
+                </div>
+
+                <div id="blog-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Dynamic database of articles rendered using Javascript below -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 10. FAQ ACCORDION SECTION -->
+        <section id="view-faq" class="view-panel hidden fade-in-section py-20">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6">
+                <div class="text-center mb-12">
+                    <span class="text-xs font-bold uppercase tracking-wider text-secondary">LEARN THE DETAILS</span>
+                    <h2 class="font-display text-3xl font-extrabold text-slate-900 dark:text-white mt-1">Frequently Asked Questions</h2>
+                    <p class="text-slate-500 mt-2 text-sm">Find quick answers below regarding Admissions, Tuition Fees, schedules, and learning arrangements.</p>
+                </div>
+
+                <div class="space-y-4" id="faq-accordion-group">
+                    <!-- Interactive Accordion Items generated dynamically via JS database array loops -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 11. CONTACT US VIEW PANEL -->
+        <section id="view-contact" class="view-panel hidden fade-in-section py-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-primary">GET IN TOUCH</span>
+                        <h2 class="font-display text-3xl font-extrabold text-slate-900 dark:text-white mt-2">We'd love to hear from you</h2>
+                        <p class="text-slate-500 mt-4 leading-relaxed text-sm">Have special questions or need direct counsel from an academic advisor? Give us a call, write us an email, or stop by our physical campus hub in Lagos.</p>
+                        
+                        <div class="mt-8 space-y-6">
+                            <div class="flex items-center space-x-4">
+                                <span class="w-12 h-12 rounded-xl bg-primary/10 dark:bg-primary/20 flex items-center justify-center text-primary"><i class="fa-solid fa-map-location-dot"></i></span>
+                                <div>
+                                    <span class="block text-xs text-slate-400 font-bold uppercase">PHYSICAL CAMPUS HUB</span>
+                                    <span class="text-sm font-semibold text-slate-800 dark:text-slate-200">Festac Town, Lagos, Nigeria</span>
+                                </div>
+                            </div>
+                            <div class="flex items-center space-x-4">
+                                <span class="w-12 h-12 rounded-xl bg-secondary/10 dark:bg-secondary/20 flex items-center justify-center text-secondary"><i class="fa-solid fa-envelope-open-text"></i></span>
+                                <div>
+                                    <span class="block text-xs text-slate-400 font-bold uppercase">OFFICIAL EMAIL CHANNELS</span>
+                                    <a href="mailto:info@oceangatetechacademy.com" class="text-sm font-semibold hover:underline text-slate-800 dark:text-slate-200">info@oceangatetechacademy.com</a>
+                                </div>
+                            </div>
+                            <div class="flex items-center space-x-4">
+                                <span class="w-12 h-12 rounded-xl bg-accent/10 dark:bg-accent/20 flex items-center justify-center text-accent"><i class="fa-solid fa-calendar-check"></i></span>
+                                <div>
+                                    <span class="block text-xs text-slate-400 font-bold uppercase">BUSINESS WORK HOURS</span>
+                                    <span class="text-sm font-semibold text-slate-800 dark:text-slate-200">Mon - Fri: 9:00 AM - 6:00 PM | Sat: 10:00 AM - 4:00 PM</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- OpenSource Mock Map Embed Component -->
+                        <div class="mt-10 rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 relative w-full aspect-video bg-slate-900/10 dark:bg-slate-800 flex items-center justify-center">
+                            <div class="text-center p-6">
+                                <i class="fa-solid fa-earth-africa text-4xl text-primary mb-3"></i>
+                                <h4 class="font-bold text-slate-900 dark:text-white">OceanGate Campus Geolocation Map</h4>
+                                <p class="text-xs text-slate-500 mt-1">Festac Town Office Precinct, Lagos State</p>
+                                <span class="inline-block mt-4 text-xs bg-primary/20 text-primary font-bold px-3 py-1 rounded-full"><i class="fa-solid fa-location-crosshairs mr-1"></i> Interactive Map Loaded</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Dynamic Contact Form Widget with validation notification triggers -->
+                    <div class="bg-white dark:bg-slate-800 p-8 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-xl">
+                        <h3 class="font-display text-xl font-bold text-slate-900 dark:text-white mb-6">Drop Us a Message</h3>
+                        <form id="contact-us-form" onsubmit="handleContactUsSubmit(event)" class="space-y-4">
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-400 uppercase mb-2">Full Name</label>
+                                <input required id="contact-name" type="text" placeholder="e.g. John Doe" class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl py-3.5 px-4 text-sm text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-primary">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-400 uppercase mb-2">Email Address</label>
+                                <input required id="contact-email" type="email" placeholder="e.g. john@domain.com" class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl py-3.5 px-4 text-sm text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-primary">
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-400 uppercase mb-2">Phone Number</label>
+                                    <input required id="contact-phone" type="tel" placeholder="e.g. +234..." class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl py-3.5 px-4 text-sm text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-primary">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-400 uppercase mb-2">Preferred Tech Focus</label>
+                                    <select id="contact-course" class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl py-3.5 px-4 text-sm text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-primary">
+                                        <option>Web Development</option>
+                                        <option>Cyber Security</option>
+                                        <option>UI/UX Design</option>
+                                        <option>Data Analytics</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-400 uppercase mb-2">Message Content</label>
+                                <textarea required id="contact-message" rows="4" placeholder="Hello, I would love to make inquiries about..." class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl py-3.5 px-4 text-sm text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-primary"></textarea>
+                            </div>
+                            <button type="submit" class="w-full bg-gradient-to-r from-primary to-secondary text-white font-bold py-4 rounded-xl text-sm transition-all shadow shadow-primary/20">
+                                Send Message
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 12. NEW ADMISSION APPLICATION FORM VIEW -->
+        <section id="view-admission" class="view-panel hidden fade-in-section py-20">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6">
+                <div class="bg-white dark:bg-slate-800 p-8 sm:p-12 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-xl">
+                    <div class="text-center mb-10">
+                        <span class="text-xs font-bold uppercase tracking-wider text-primary">OCEANGATE ADMISSIONS</span>
+                        <h2 class="font-display text-3xl font-extrabold text-slate-900 dark:text-white mt-1">Enrollment Application Form</h2>
+                        <p class="text-slate-500 mt-2 text-xs sm:text-sm">Please fill out all the student bio-data fields below to get admitted into our academy program cohorts.</p>
+                    </div>
+
+                    <form id="admission-app-form" onsubmit="handleAdmissionSubmit(event)" class="space-y-6">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-400 uppercase mb-2">Full Legal Name</label>
+                                <input required id="adm-fullname" type="text" placeholder="e.g. Adewale Obi" class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl py-3 px-4 text-sm focus:ring-2 focus:ring-primary text-slate-800 dark:text-slate-100">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-400 uppercase mb-2">Gender Identification</label>
+                                <select required id="adm-gender" class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl py-3 px-4 text-sm focus:ring-2 focus:ring-primary text-slate-800 dark:text-slate-100">
+                                    <option>Female</option>
+                                    <option>Male</option>
+                                    <option>Other</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-400 uppercase mb-2">Date of Birth</label>
+                                <input required id="adm-dob" type="date" class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl py-3 px-4 text-sm focus:ring-2 focus:ring-primary text-slate-800 dark:text-slate-100">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-400 uppercase mb-2">Phone / WhatsApp Number</label>
+                                <input required id="adm-phone" type="tel" placeholder="e.g. +234..." class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl py-3 px-4 text-sm focus:ring-2 focus:ring-primary text-slate-800 dark:text-slate-100">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-400 uppercase mb-2">Email Address</label>
+                                <input required id="adm-email" type="email" placeholder="e.g. wale@domain.com" class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl py-3 px-4 text-sm focus:ring-2 focus:ring-primary text-slate-800 dark:text-slate-100">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-400 uppercase mb-2">Contact Address</label>
+                                <input required id="adm-address" type="text" placeholder="Festac, Lagos" class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl py-3 px-4 text-sm focus:ring-2 focus:ring-primary text-slate-800 dark:text-slate-100">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-400 uppercase mb-2">Highest Academic Level</label>
+                                <select required id="adm-qualification" class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl py-3 px-4 text-sm focus:ring-2 focus:ring-primary text-slate-800 dark:text-slate-100">
+                                    <option>High School Certificate</option>
+                                    <option>Bachelors Degree</option>
+                                    <option>Masters Degree / Postgraduate</option>
+                                    <option>Self-Taught / Other</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-400 uppercase mb-2">Preferred Core Track</label>
+                                <select required id="adm-course" class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl py-3 px-4 text-sm focus:ring-2 focus:ring-primary text-slate-800 dark:text-slate-100">
+                                    <option>Full Stack Web Development</option>
+                                    <option>Artificial Intelligence & Data Analytics</option>
+                                    <option>Enterprise Cyber Security</option>
+                                    <option>Kids Coding Program</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-400 uppercase mb-2">Learning Format</label>
+                                <select required id="adm-mode" class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl py-3 px-4 text-sm focus:ring-2 focus:ring-primary text-slate-800 dark:text-slate-100">
+                                    <option>Physical Labs Campus</option>
+                                    <option>Online Live Remote Hybrid</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Passport Photo Upload Simulation inside SPA Sandbox -->
+                        <div class="p-6 border-2 border-dashed border-slate-200 dark:border-slate-700 rounded-2xl flex flex-col items-center justify-center">
+                            <i class="fa-solid fa-cloud-arrow-up text-3xl text-slate-400 mb-2"></i>
+                            <span class="block text-sm font-bold text-slate-700 dark:text-slate-200">Upload Passport Portrait Image</span>
+                            <span class="block text-xs text-slate-400 mt-1">JPEG or PNG. Max dimension size limit 2MB.</span>
+                            <input type="file" id="adm-passport" accept="image/*" class="hidden">
+                            <button type="button" onclick="document.getElementById('adm-passport').click()" class="mt-4 px-4 py-2 bg-slate-100 dark:bg-slate-700 rounded-xl text-xs font-bold hover:bg-slate-200 transition-all text-slate-800 dark:text-slate-200">
+                                Select File Portals
+                            </button>
+                        </div>
+
+                        <button type="submit" class="w-full bg-gradient-to-r from-primary to-secondary text-white font-bold py-4 rounded-xl text-sm transition-all shadow-md">
+                            Submit Admission Dossier
+                        </button>
+                    </form>
+
+                    <!-- Success Screen State -->
+                    <div id="admission-success-card" class="hidden text-center py-8">
+                        <div class="w-16 h-16 bg-emerald-100 dark:bg-emerald-950 rounded-full flex items-center justify-center text-emerald-500 text-3xl mx-auto mb-4">
+                            <i class="fa-solid fa-square-check"></i>
+                        </div>
+                        <h3 class="font-display text-2xl font-bold text-slate-900 dark:text-white">Submission Successful!</h3>
+                        <p class="text-sm text-slate-500 mt-3 max-w-md mx-auto leading-relaxed">
+                            Thank you for your application to OceanGate Tech Academy. Our admissions department will contact you shortly via phone call, WhatsApp, or official email with the next steps.
+                        </p>
+                        <div class="mt-8 flex justify-center gap-4">
+                            <button onclick="triggerWhatsAppCustom('Direct Admission Callback')" class="bg-[#25D366] text-white font-bold px-6 py-3 rounded-xl text-xs flex items-center gap-2">
+                                <i class="fa-brands fa-whatsapp text-lg"></i>
+                                <span>WhatsApp Callback</span>
+                            </button>
+                            <button onclick="resetAdmissionForm()" class="bg-slate-100 dark:bg-slate-700 font-bold text-slate-800 dark:text-white px-6 py-3 rounded-xl text-xs">
+                                Fill Another Form
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 13. STUDENT PORTAL SIMULATOR VIEW -->
+        <section id="view-portal" class="view-panel hidden fade-in-section py-20">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6">
+                <!-- Portal Guest Stage Screen (Simulated Login Form) -->
+                <div id="portal-lockscreen" class="max-w-md mx-auto bg-white dark:bg-slate-800 p-8 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-xl">
+                    <div class="text-center mb-8">
+                        <div class="w-12 h-12 bg-primary/10 rounded-2xl flex items-center justify-center text-primary text-xl mx-auto mb-3">
+                            <i class="fa-solid fa-lock-open"></i>
+                        </div>
+                        <h3 class="font-display text-2xl font-bold text-slate-900 dark:text-white">Student Portal Login</h3>
+                        <p class="text-xs text-slate-500 mt-1">Sign in with credentials to access curriculum coursework, attendance and project briefs.</p>
+                    </div>
+
+                    <form onsubmit="handlePortalLogin(event)" class="space-y-4">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-400 uppercase mb-2">Student Matric ID</label>
+                            <input required id="portal-id" type="text" placeholder="e.g. OG-2026-99" class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl py-3 px-4 text-sm text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-primary">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-400 uppercase mb-2">Password Passcode</label>
+                            <input required id="portal-password" type="password" placeholder="••••••••" class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl py-3 px-4 text-sm text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-primary">
+                        </div>
+                        <div class="flex items-center justify-between text-xs">
+                            <label class="flex items-center space-x-2 text-slate-400">
+                                <input type="checkbox" class="rounded">
+                                <span>Remember session</span>
+                            </label>
+                            <a href="#" class="text-primary font-bold">Forgot passcode?</a>
+                        </div>
+                        <button type="submit" class="w-full bg-slate-900 dark:bg-primary text-white font-bold py-3.5 rounded-xl text-sm transition-all shadow">
+                            Authenticate Student Portal
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Portal Interactive Simulated Authenticated Screen (Dashboard view) -->
+                <div id="portal-authenticated-view" class="hidden bg-white dark:bg-slate-800 rounded-3xl border border-slate-200 dark:border-slate-700 p-8 shadow-xl">
+                    <div class="flex flex-col md:flex-row justify-between items-start md:items-center border-b border-slate-100 dark:border-slate-700 pb-6 mb-8">
+                        <div>
+                            <span class="text-xs bg-emerald-500/10 text-emerald-500 px-3 py-1 rounded-full font-bold">AUTHENTICATED STUDENT SESSION</span>
+                            <h2 class="font-display text-2xl font-bold text-slate-900 dark:text-white mt-2">Welcome Back, <span id="student-name-badge">Alumni Innovator</span>!</h2>
+                        </div>
+                        <button onclick="handlePortalLogout()" class="mt-4 md:mt-0 px-4 py-2 bg-rose-50 dark:bg-rose-950/40 text-rose-500 text-xs font-bold rounded-xl flex items-center space-x-1">
+                            <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                            <span>Sign Out Portal</span>
+                        </button>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-4 gap-8">
+                        <!-- Sidebar tabs -->
+                        <div class="space-y-2">
+                            <button class="portal-menu-tab w-full text-left px-4 py-3 rounded-xl text-sm font-bold bg-primary text-white" data-target="portal-courses">
+                                <i class="fa-solid fa-book-open mr-2"></i>My Registered Courses
+                            </button>
+                            <button class="portal-menu-tab w-full text-left px-4 py-3 rounded-xl text-sm font-bold text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-700" data-target="portal-assignments">
+                                <i class="fa-solid fa-file-pen mr-2"></i>Active Assignments
+                            </button>
+                            <button class="portal-menu-tab w-full text-left px-4 py-3 rounded-xl text-sm font-bold text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-700" data-target="portal-attendance">
+                                <i class="fa-solid fa-calendar-check mr-2"></i>Attendance Ledger
+                            </button>
+                            <button class="portal-menu-tab w-full text-left px-4 py-3 rounded-xl text-sm font-bold text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-700" data-target="portal-downloads">
+                                <i class="fa-solid fa-cloud-arrow-down mr-2"></i>Learning Downloads
+                            </button>
+                        </div>
+
+                        <!-- Content panels -->
+                        <div class="lg:col-span-3 bg-slate-50 dark:bg-[#161B26] p-6 rounded-2xl border border-slate-100 dark:border-slate-800">
+                            <!-- Courses tab sub-panel -->
+                            <div id="sub-portal-courses" class="portal-sub-view space-y-4">
+                                <h3 class="font-bold text-slate-900 dark:text-white">Active Registered Courses</h3>
+                                <div class="bg-white dark:bg-slate-800 p-5 rounded-xl border border-slate-100 dark:border-slate-700 flex justify-between items-center">
+                                    <div>
+                                        <h4 class="font-bold text-sm text-slate-900 dark:text-white">Full Stack Web Engineering Track</h4>
+                                        <p class="text-xs text-slate-400 mt-1">Instructor: Arch. Adewale Obi | Current Week: 07 of 16</p>
+                                    </div>
+                                    <span class="text-xs bg-emerald-100 text-emerald-500 font-bold px-3 py-1 rounded-full">ACTIVE - IN PROGRESS</span>
+                                </div>
+                            </div>
+
+                            <!-- Assignments tab sub-panel -->
+                            <div id="sub-portal-assignments" class="portal-sub-view hidden space-y-4">
+                                <h3 class="font-bold text-slate-900 dark:text-white">Active Coursework & Projects</h3>
+                                <div class="bg-white dark:bg-slate-800 p-5 rounded-xl border border-slate-100 dark:border-slate-700">
+                                    <div class="flex justify-between items-center">
+                                        <h4 class="font-bold text-sm text-slate-900 dark:text-white">Module 3 Capstone: Interactive Dashboard Client with local state</h4>
+                                        <span class="text-xs bg-rose-100 text-rose-500 font-bold px-3 py-1 rounded-full">DUE IN 3 DAYS</span>
+                                    </div>
+                                    <p class="text-xs text-slate-400 mt-3">Please structure all components in vanilla JS syntax using the DOM hierarchy.</p>
+                                </div>
+                            </div>
+
+                            <!-- Attendance tab sub-panel -->
+                            <div id="sub-portal-attendance" class="portal-sub-view hidden space-y-4">
+                                <h3 class="font-bold text-slate-900 dark:text-white">Cohorts Attendance Roll Ledger</h3>
+                                <div class="grid grid-cols-2 sm:grid-cols-3 gap-4">
+                                    <div class="bg-white dark:bg-slate-800 p-4 rounded-xl text-center">
+                                        <span class="block text-2xl font-bold text-primary">14 / 16</span>
+                                        <span class="text-xs text-slate-400">Lectures Participated</span>
+                                    </div>
+                                    <div class="bg-white dark:bg-slate-800 p-4 rounded-xl text-center">
+                                        <span class="block text-2xl font-bold text-emerald-500">88.5%</span>
+                                        <span class="text-xs text-slate-400">System Accuracy Rating</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Downloads sub-panel -->
+                            <div id="sub-portal-downloads" class="portal-sub-view hidden space-y-4">
+                                <h3 class="font-bold text-slate-900 dark:text-white">Learning Assets & Course Syllabus PDF</h3>
+                                <div class="space-y-2">
+                                    <a href="#" class="bg-white dark:bg-slate-800 p-4 rounded-xl flex items-center justify-between text-xs text-slate-700 dark:text-slate-300">
+                                        <span><i class="fa-solid fa-file-pdf text-red-500 mr-2"></i>OceanGate Complete Web Engineering Curriculum Syllabus</span>
+                                        <i class="fa-solid fa-download"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 14. ADMIN CONTROL ROOM DASHBOARD SIMULATOR -->
+        <section id="view-admin" class="view-panel hidden fade-in-section py-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6">
+                <!-- Lockscreen / Authorization Screen standard login wrapper -->
+                <div id="admin-lockscreen" class="max-w-md mx-auto bg-white dark:bg-slate-800 p-8 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-xl">
+                    <div class="text-center mb-8">
+                        <div class="w-12 h-12 bg-indigo-100 rounded-2xl flex items-center justify-center text-indigo-500 text-xl mx-auto mb-3">
+                            <i class="fa-solid fa-shield-halved"></i>
+                        </div>
+                        <h3 class="font-display text-2xl font-bold text-slate-900 dark:text-white">Admin Management Portal</h3>
+                        <p class="text-xs text-slate-400 mt-1">Please insert system administrator credentials to configure cohort tables.</p>
+                    </div>
+
+                    <form onsubmit="handleAdminLogin(event)" class="space-y-4">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-400 uppercase mb-2">Security Admin ID</label>
+                            <input required id="admin-id" type="text" placeholder="e.g. admin" class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl py-3 px-4 text-sm text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-primary">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-400 uppercase mb-2">Password</label>
+                            <input required id="admin-password" type="password" placeholder="e.g. admin123" class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl py-3 px-4 text-sm text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-primary">
+                        </div>
+                        <button type="submit" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3.5 rounded-xl text-sm transition-all">
+                            Authorize Access
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Admin Authenticated Canvas -->
+                <div id="admin-authenticated-view" class="hidden bg-white dark:bg-slate-800 rounded-3xl border border-slate-200 dark:border-slate-700 p-8 shadow-xl">
+                    <div class="flex flex-col md:flex-row justify-between items-start md:items-center border-b border-slate-100 dark:border-slate-700 pb-6 mb-8">
+                        <div>
+                            <span class="text-xs bg-indigo-500/10 text-indigo-500 px-3 py-1 rounded-full font-bold">ADMIN AUTHORIZED ACCESS</span>
+                            <h2 class="font-display text-2xl font-bold text-slate-900 dark:text-white mt-2">Executive Admin Dashboard</h2>
+                        </div>
+                        <button onclick="handleAdminLogout()" class="mt-4 md:mt-0 px-4 py-2 bg-rose-50 dark:bg-rose-950/40 text-rose-500 text-xs font-bold rounded-xl">
+                            Sign Out Admin
+                        </button>
+                    </div>
+
+                    <!-- Analytics stats indicators -->
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mb-8">
+                        <div class="bg-slate-50 dark:bg-[#161B26] p-5 rounded-2xl border border-slate-100 dark:border-slate-800">
+                            <span class="text-xs text-slate-400 block font-bold uppercase">Total Registrations</span>
+                            <span class="text-3xl font-extrabold text-slate-900 dark:text-white mt-1 block">1,482</span>
+                        </div>
+                        <div class="bg-slate-50 dark:bg-[#161B26] p-5 rounded-2xl border border-slate-100 dark:border-slate-800">
+                            <span class="text-xs text-slate-400 block font-bold uppercase">Online Students</span>
+                            <span class="text-3xl font-extrabold text-slate-900 dark:text-white mt-1 block">640</span>
+                        </div>
+                        <div class="bg-slate-50 dark:bg-[#161B26] p-5 rounded-2xl border border-slate-100 dark:border-slate-800">
+                            <span class="text-xs text-slate-400 block font-bold uppercase">Physical Students</span>
+                            <span class="text-3xl font-extrabold text-slate-900 dark:text-white mt-1 block">842</span>
+                        </div>
+                        <div class="bg-slate-50 dark:bg-[#161B26] p-5 rounded-2xl border border-slate-100 dark:border-slate-800">
+                            <span class="text-xs text-slate-400 block font-bold uppercase">Course Count</span>
+                            <span class="text-3xl font-extrabold text-slate-900 dark:text-white mt-1 block">30</span>
+                        </div>
+                    </div>
+
+                    <!-- Managing students table simulation -->
+                    <div class="space-y-4">
+                        <div class="flex justify-between items-center">
+                            <h3 class="font-bold text-slate-900 dark:text-white text-lg">Active Admissions Processing Roll</h3>
+                            <button onclick="simulateAddStudent()" class="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold rounded-xl flex items-center space-x-1">
+                                <i class="fa-solid fa-circle-plus"></i>
+                                <span>Simulate New Student</span>
+                            </button>
+                        </div>
+
+                        <div class="overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-700">
+                            <table class="w-full text-left border-collapse bg-white dark:bg-slate-800 text-sm">
+                                <thead class="bg-slate-50 dark:bg-[#161B26] text-slate-400 font-semibold text-xs uppercase">
+                                    <tr>
+                                        <th class="p-4">Name</th>
+                                        <th class="p-4">Desired Program Track</th>
+                                        <th class="p-4">Format</th>
+                                        <th class="p-4">Date Submitted</th>
+                                        <th class="p-4">Status</th>
+                                        <th class="p-4">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="admin-student-table-body" class="divide-y divide-slate-100 dark:divide-slate-700 text-slate-700 dark:text-slate-300">
+                                    <!-- Populated via Javascript -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FLOATING ACTIONS BAR (AI Chatbot + WhatsApp CTA) -->
+    <div class="fixed bottom-6 right-6 z-[100] flex flex-col items-end space-y-3">
+        <!-- Back To Top Trigger Button -->
+        <button id="back-to-top-btn" class="hidden p-3.5 bg-slate-900 dark:bg-slate-700 text-white rounded-full shadow-lg transition-all hover:scale-105 active:scale-95" aria-label="Back To Top">
+            <i class="fa-solid fa-arrow-up text-sm"></i>
+        </button>
+
+        <!-- Direct Instant WhatsApp Float Action Button with hover visual ripple -->
+        <a id="whatsapp-float-btn" href="https://wa.me/2348030000000?text=Hello%20OceanGate%20Tech%20Academy,%20I%20would%20like%20to%20speak%20to%20a%20course%20advisor." target="_blank" class="p-4 bg-[#25D366] text-white rounded-full shadow-2xl transition-all hover:scale-110 active:scale-95 flex items-center justify-center cursor-pointer relative" aria-label="Chat on WhatsApp">
+            <span class="absolute inset-0 rounded-full bg-[#25D366]/40 animate-ping"></span>
+            <i class="fa-brands fa-whatsapp text-2xl relative z-10"></i>
+        </a>
+
+        <!-- Floating AI Chatbot Toggle Button -->
+        <button id="chatbot-toggle-btn" class="p-4 bg-gradient-to-r from-primary to-secondary text-white rounded-full shadow-2xl transition-all hover:scale-110 active:scale-95 relative" aria-label="Open AI Assistant">
+            <span class="absolute -top-1 -right-1 bg-rose-500 w-3 h-3 rounded-full animate-bounce"></span>
+            <i class="fa-solid fa-robot text-xl"></i>
+        </button>
+
+        <!-- Expandable Floating AI Chatbot Sandbox Workspace Box Container -->
+        <div id="chatbot-window" class="hidden w-[350px] sm:w-[400px] h-[500px] bg-white dark:bg-[#121622] rounded-3xl shadow-2xl border border-slate-200 dark:border-slate-800 flex flex-col overflow-hidden animate-fadeIn relative z-50">
+            <!-- Header -->
+            <div class="bg-gradient-to-r from-primary to-secondary p-4 flex items-center justify-between text-white">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 bg-white/20 rounded-xl flex items-center justify-center text-lg"><i class="fa-solid fa-robot"></i></div>
+                    <div>
+                        <span class="block font-bold text-sm">OceanGate Smart Bot</span>
+                        <span class="text-[10px] text-white/80 flex items-center"><span class="w-1.5 h-1.5 bg-emerald-400 rounded-full mr-1.5 inline-block animate-pulse"></span>Online - AI Advisory Engine</span>
+                    </div>
+                </div>
+                <button id="chatbot-close-btn" class="p-1 hover:bg-white/10 rounded-lg text-white/80 hover:text-white transition-all"><i class="fa-solid fa-xmark text-lg"></i></button>
+            </div>
+
+            <!-- Chat Logs Stream window -->
+            <div id="chatbot-logs" class="flex-grow p-4 overflow-y-auto space-y-3 text-xs custom-scrollbar bg-slate-50 dark:bg-slate-900/40">
+                <!-- Message structures dynamically output here -->
+            </div>
+
+            <!-- Dynamic Quick Reply Pills Container wrapper -->
+            <div class="px-4 py-2 bg-slate-100/60 dark:bg-slate-800/60 border-t border-slate-200/50 dark:border-slate-700/50 flex flex-nowrap gap-2 overflow-x-auto custom-scrollbar whitespace-nowrap">
+                <button class="quick-reply-pill bg-white dark:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-600 px-3 py-1 rounded-full text-[10px] font-bold" data-query="View Courses">📚 View Courses</button>
+                <button class="quick-reply-pill bg-white dark:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-600 px-3 py-1 rounded-full text-[10px] font-bold" data-query="Course Fees">₦ Course Fees</button>
+                <button class="quick-reply-pill bg-white dark:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-600 px-3 py-1 rounded-full text-[10px] font-bold" data-query="Online Classes">💻 Online Classes</button>
+                <button class="quick-reply-pill bg-white dark:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-600 px-3 py-1 rounded-full text-[10px] font-bold" data-query="Kids Program">👦 Kids Program</button>
+                <button class="quick-reply-pill bg-white dark:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-600 px-3 py-1 rounded-full text-[10px] font-bold" data-query="Contact Us">📞 Contact Us</button>
+            </div>
+
+            <!-- Interactive Message Inputs Area -->
+            <div class="p-3 border-t border-slate-100 dark:border-slate-800 bg-white dark:bg-[#121622] flex items-center gap-2">
+                <input id="chatbot-input" type="text" placeholder="Type a tech question here..." class="flex-grow bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl py-2.5 px-3 text-xs focus:outline-none focus:ring-2 focus:ring-primary text-slate-800 dark:text-slate-100">
+                <button id="chatbot-send-btn" class="p-2.5 bg-primary text-white rounded-xl hover:opacity-95 transition-all text-xs flex items-center justify-center"><i class="fa-solid fa-paper-plane"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- GLOBAL ACCESSIBLE SITE FOOTER -->
+    <footer class="bg-slate-900 text-slate-400 border-t border-slate-800 py-16 px-4">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+            <div>
+                <!-- Brand logo footer segment -->
+                <div class="flex items-center space-x-3 text-white mb-4">
+                    <div class="w-8 h-8 bg-gradient-to-br from-primary to-secondary rounded-lg flex items-center justify-center font-extrabold text-base">O</div>
+                    <span class="font-display font-extrabold tracking-tight text-lg">OceanGate</span>
+                </div>
+                <p class="text-xs text-slate-500 leading-relaxed">
+                    Empowering Africa's next elite generation of developers, data architects, cyber-specialists, and tech innovators through pure practical training.
+                </p>
+                <!-- Social vectors icons CDN fontawesome -->
+                <div class="flex items-center space-x-4 mt-6">
+                    <a href="#" class="hover:text-primary transition-colors text-lg" aria-label="Facebook"><i class="fa-brands fa-facebook"></i></a>
+                    <a href="#" class="hover:text-secondary transition-colors text-lg" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" class="hover:text-primary transition-colors text-lg" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+                    <a href="#" class="hover:text-rose-500 transition-colors text-lg" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+                </div>
+            </div>
+
+            <div>
+                <h4 class="font-bold text-white text-sm mb-4 uppercase tracking-wider">Quick Link Navigation</h4>
+                <ul class="space-y-2 text-xs">
+                    <li><a href="#about" class="hover:underline">About Academy Profile</a></li>
+                    <li><a href="#courses" class="hover:underline">Course Database</a></li>
+                    <li><a href="#bootcamps" class="hover:underline">Intensive Bootcamps</a></li>
+                    <li><a href="#pricing" class="hover:underline">Tiers Pricing</a></li>
+                    <li><a href="#admin" class="hover:underline text-indigo-400 font-bold">Admin Panel Access</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="font-bold text-white text-sm mb-4 uppercase tracking-wider">Academics Specialties</h4>
+                <ul class="space-y-2 text-xs">
+                    <li><a href="#courses" class="hover:underline">Full Stack Web Engineering</a></li>
+                    <li><a href="#courses" class="hover:underline">Python & AI Science</a></li>
+                    <li><a href="#courses" class="hover:underline">Cyber Security Pentesting</a></li>
+                    <li><a href="#courses" class="hover:underline">Power BI Data Analyst</a></li>
+                </ul>
+            </div>
+
+            <!-- Custom validated footer newsletter widget wrapper -->
+            <div>
+                <h4 class="font-bold text-white text-sm mb-4 uppercase tracking-wider">Newsletter Subscription</h4>
+                <p class="text-xs text-slate-500 mb-4">Receive custom syllabus releases, hackathon invitations and discount vouchers.</p>
+                <form onsubmit="handleNewsletterSubmit(event)" class="flex gap-2">
+                    <input required type="email" placeholder="Your Email Address" class="bg-slate-800 border border-slate-700 text-xs px-3 py-2.5 rounded-lg text-white focus:outline-none focus:ring-1 focus:ring-primary w-full">
+                    <button type="submit" class="bg-gradient-to-r from-primary to-secondary text-white font-bold px-4 py-2 rounded-lg text-xs hover:opacity-90 transition-all">Submit</button>
+                </form>
+            </div>
+        </div>
+
+        <hr class="border-slate-800 my-8">
+
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center text-xs text-slate-600">
+            <span>&copy; 2026 OceanGate Tech Academy. All rights reserved. Developed to elite modern production standards.</span>
+            <div class="flex space-x-4 mt-4 sm:mt-0">
+                <a href="#" class="hover:underline">Terms & Conditions</a>
+                <a href="#" class="hover:underline">Privacy Policy</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- MAIN INTERACTIVE EMBEDDED JAVASCRIPT WORKSPACE -->
+    <script>
+        /* ==========================================
+           1. COMPREHENSIVE COURSE & PROJECT DATABASES
+           ========================================== */
+        const COURSE_DATABASE = [
+            { id: "webdev", title: "Full Stack Web Development", category: "development", duration: "12 Weeks", level: "Intermediate", desc: "Master React, Node.js, Express, SQL, and database designs. From scratch to deploy.", price: "₦250,000" },
+            { id: "frontend", title: "Frontend Software Engineering", category: "development", duration: "10 Weeks", level: "Beginner", desc: "Build highly adaptive websites using advanced CSS, ES6 Javascript, and frameworks.", price: "₦180,000" },
+            { id: "backend", title: "Backend Systems Architecture", category: "development", duration: "12 Weeks", level: "Advanced", desc: "Scale servers with Node.js, Python FastAPI, Postgres and complex API designs.", price: "₦220,000" },
+            { id: "uiux", title: "UI/UX Product Design Pro", category: "design", duration: "8 Weeks", level: "Beginner", desc: "Interactive prototyping using Figma, customer journeys, user maps, wireframing.", price: "₦120,000" },
+            { id: "graphics", title: "Graphics & Brand Identity", category: "design", duration: "6 Weeks", level: "Beginner", desc: "Design high-fidelity modern typography and vector logo systems with Canva & Photoshop.", price: "₦80,000" },
+            { id: "marketing", title: "Digital Marketing & SEO Pro", category: "marketing", duration: "8 Weeks", level: "Beginner", desc: "Optimize SEO metrics, scale Facebook Ad pixels, search rankings, copywriting.", price: "₦100,000" },
+            { id: "cyber", title: "Cyber Security & Pentesting", category: "security", duration: "12 Weeks", level: "Advanced", desc: "Kali Linux environments, network mapping, vulnerability audits, server hardening.", price: "₦280,000" },
+            { id: "data", title: "Data Analysis & Science", category: "data", duration: "10 Weeks", level: "Intermediate", desc: "Query databases with SQL, process metrics inside python Pandas, formulate charts.", price: "₦190,000" },
+            { id: "ai", title: "Artificial Intelligence & ML", category: "data", duration: "16 Weeks", level: "Advanced", desc: "Build predictive models, fine-tune neural nets, and implement HuggingFace packages.", price: "₦350,000" },
+            { id: "kids", title: "Kids Creative Scratch Coding", category: "kids", duration: "4 Weeks", level: "Beginner", desc: "Fun, heavily-gamified visual coding to teach kids essential loops, logic and flow.", price: "₦40,000" },
+            { id: "hardware", title: "Laptop Repair & Hardware Systems", category: "hardware", duration: "8 Weeks", level: "Beginner", desc: "Diagnosis of motherboard boards, physical solder repair operations.", price: "₦90,000" },
+            { id: "excel", title: "Excel Masterclass & Power BI", category: "data", duration: "6 Weeks", level: "Intermediate", desc: "Design complex corporate dash panels using advanced lookup equations and pivot models.", price: "₦95,000" }
+        ];
+
+        const BOOTCAMP_DATABASE = [
+            { id: "boot-cyber", title: "Elite Cyber Security Bootcamp", duration: "24 Weeks", level: "Advanced", desc: "Zero to security engineer certification with live pentest sandboxes." },
+            { id: "boot-ai", title: "AI Engineering Bootcamp", duration: "16 Weeks", level: "Advanced", desc: "Intensive mathematical neural model fine-tuning and AI integration." },
+            { id: "boot-python", title: "Python Software Development Bootcamp", duration: "12 Weeks", level: "Beginner", desc: "High-frequency coding Bootcamp focusing entirely on pure server code." },
+            { id: "boot-data", title: "Data Analysis Immersive Bootcamp", duration: "14 Weeks", level: "Intermediate", desc: "Corporate-focused data transformation using SQL, Python and Power BI." },
+            { id: "boot-web", title: "Full Stack Web Engineering Bootcamp", duration: "24 Weeks", level: "Advanced", desc: "Total full-day immersion focusing on engineering SaaS platforms." }
+        ];
+
+        const PROJECT_DATABASE = [
+            { title: "Lagos Transit Tracker", category: "web", desc: "A React/Node live geolocation application built by web students to resolve local logistics problems." },
+            { title: "DefendX Security Sandbox", category: "security", desc: "Custom-configured Linux virtual machine suite built to simulate network threat actors." },
+            { title: "MedCore UI Design", category: "uiux", desc: "An incredibly beautiful Figma prototype detailing high fidelity responsive telehealth apps." },
+            { title: "EduLearn mobile", category: "mobile", desc: "Flutter mobile application focusing on bringing interactive quizzes to offline environments." }
+        ];
+
+        const GALLERY_DATABASE = [
+            { title: "Physical Lab Session", category: "labs", svgColor: "#0066CC" },
+            { title: "Annual Graduation Ceremony", category: "events", svgColor: "#00AEEF" },
+            { title: "Hackathon Sprint Workspace", category: "hackathons", svgColor: "#FF9800" },
+            { title: "Cyber Defense Workshop", category: "labs", svgColor: "#0066CC" },
+            { title: "Kids Summer Coding Cohort", category: "events", svgColor: "#00AEEF" }
+        ];
+
+        const FAQ_DATABASE = [
+            { q: "Where is OceanGate Tech Academy located?", a: "We are proudly located in Festac Town, Lagos, Nigeria, operating in a highly accessible and tech-equipped physical campus facility." },
+            { q: "Do you offer certificates upon graduation?", a: "Yes. Every student who completes their coursework syllabus and successfully defends their capstone project will be issued an official, verifiable global certificate of completion." },
+            { q: "What happens if I miss a lecture?", a: "All live classes (online or hybrid) are recorded and immediately available on the Student Portal dashboard. Additionally, offline workspace support is available from instructors." },
+            { q: "How does the WhatsApp registration process work?", a: "When you click 'Register Now' on any course or plan, our system dynamically generates a targeted WhatsApp link matching that specific course. You'll instantly chat with an advisor to verify tuition payments and launch." }
+        ];
+
+        /* ==========================================
+           2. CLIENT-SIDE ROUTER / HASH ROUTING SWITCH
+           ========================================== */
+        function appRouter() {
+            const currentHash = window.location.hash || "#home";
+            const viewPanels = document.querySelectorAll('.view-panel');
+            
+            // Hide all views
+            viewPanels.forEach(panel => panel.classList.add('hidden'));
+
+            // Match view matching Hash
+            let targetPanelId = "view-home";
+            if (currentHash === "#about") targetPanelId = "view-about";
+            else if (currentHash === "#courses") targetPanelId = "view-courses";
+            else if (currentHash === "#bootcamps") targetPanelId = "view-bootcamps";
+            else if (currentHash === "#corporate") targetPanelId = "view-corporate";
+            else if (currentHash === "#projects") targetPanelId = "view-projects";
+            else if (currentHash === "#gallery") targetPanelId = "view-gallery";
+            else if (currentHash === "#pricing") targetPanelId = "view-pricing";
+            else if (currentHash === "#blog") targetPanelId = "view-blog";
+            else if (currentHash === "#faq") targetPanelId = "view-faq";
+            else if (currentHash === "#contact") targetPanelId = "view-contact";
+            else if (currentHash === "#admission") targetPanelId = "view-admission";
+            else if (currentHash === "#portal") targetPanelId = "view-portal";
+            else if (currentHash === "#admin") targetPanelId = "view-admin";
+
+            const targetPanel = document.getElementById(targetPanelId);
+            if (targetPanel) {
+                targetPanel.classList.remove('hidden');
+                targetPanel.classList.add('fade-in-section');
+            }
+
+            // Sync Nav Active Class Styles
+            const navItems = document.querySelectorAll('.nav-item');
+            navItems.forEach(item => {
+                if (item.getAttribute('href') === currentHash) {
+                    item.classList.add('active-nav');
+                } else {
+                    item.classList.remove('active-nav');
+                }
+            });
+
+            // Close Mobile Nav Menu
+            document.getElementById('mobile-nav').classList.add('hidden');
+
+            // Scroll to Top Smoothly
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        window.addEventListener('hashchange', appRouter);
+        window.addEventListener('load', () => {
+            // Dismiss loading overlay
+            setTimeout(() => {
+                document.getElementById('loader-screen').classList.add('opacity-0');
+                setTimeout(() => document.getElementById('loader-screen').remove(), 500);
+            }, 600);
+            
+            appRouter();
+            renderDynamicCourses();
+            renderDynamicBootcamps();
+            renderDynamicProjects('all');
+            renderDynamicGallery('all');
+            renderDynamicFAQs();
+            renderDynamicBlogArticles();
+            initThemeEngine();
+            initFloatingBanners();
+            initStudentRegistrationMockDB();
+        });
+
+        /* ==========================================
+           3. LIGHT & DARK MODE CONTROLLER ENGINE
+           ========================================== */
+        function initThemeEngine() {
+            const savedTheme = localStorage.getItem('oceanGateTheme') || 'light';
+            setTheme(savedTheme);
+
+            const toggleBtn = document.getElementById('theme-toggle');
+            const mobileToggleBtn = document.getElementById('mobile-theme-toggle');
+
+            toggleBtn.addEventListener('click', () => {
+                const current = document.documentElement.classList.contains('dark') ? 'light' : 'dark';
+                setTheme(current);
+            });
+
+            mobileToggleBtn.addEventListener('click', () => {
+                const current = document.documentElement.classList.contains('dark') ? 'light' : 'dark';
+                setTheme(current);
+            });
+        }
+
+        function setTheme(theme) {
+            const icon = document.getElementById('theme-icon');
+            const mobileIcon = document.getElementById('mobile-theme-icon');
+            
+            if (theme === 'dark') {
+                document.documentElement.classList.add('dark');
+                if(icon) icon.className = "fa-solid fa-sun text-yellow-400";
+                if(mobileIcon) mobileIcon.className = "fa-solid fa-sun text-yellow-400";
+            } else {
+                document.documentElement.classList.remove('dark');
+                if(icon) icon.className = "fa-solid fa-moon text-indigo-500";
+                if(mobileIcon) mobileIcon.className = "fa-solid fa-moon text-indigo-500";
+            }
+            localStorage.setItem('oceanGateTheme', theme);
+        }
+
+        /* ==========================================
+           4. FLOATING ELEMENTS CONTROL ENGINE
+           ========================================== */
+        function initFloatingBanners() {
+            const backToTop = document.getElementById('back-to-top-btn');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 400) {
+                    backToTop.classList.remove('hidden');
+                } else {
+                    backToTop.classList.add('hidden');
+                }
+            });
+            backToTop.addEventListener('click', () => {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+
+            // Mobile menu toggling
+            const hamburger = document.getElementById('hamburger-menu');
+            const mobileNav = document.getElementById('mobile-nav');
+            hamburger.addEventListener('click', () => {
+                mobileNav.classList.toggle('hidden');
+            });
+        }
+
+        /* ==========================================
+           5. WHATSAPP REGISTER DYNAMIC LINK LINKER
+           ========================================== */
+        function triggerWhatsAppRegistration(courseName) {
+            const targetPhone = "2348030000000"; // Real Academy WhatsApp phone sandbox line
+            const formattedMessage = `Hello OceanGate Tech Academy, I am interested in the [${courseName}] course. Please send me more information about the course, fees, schedule, and admission process.`;
+            const encodedText = encodeURIComponent(formattedMessage);
+            const targetUrl = `https://wa.me/${targetPhone}?text=${encodedText}`;
+            window.open(targetUrl, '_blank');
+            createToast(`Launching Chat on WhatsApp for ${courseName}...`, 'success');
+        }
+
+        function triggerWhatsAppCustom(generalTopic) {
+            const targetPhone = "2348030000000";
+            const formattedMessage = `Hello OceanGate Tech Academy, I would like to speak to an advisor about: ${generalTopic}.`;
+            const encodedText = encodeURIComponent(formattedMessage);
+            window.open(`https://wa.me/${targetPhone}?text=${encodedText}`, '_blank');
+        }
+
+        /* ==========================================
+           6. TOAST GLOBAL NOTIFICATION ENGINE
+           ========================================== */
+        function createToast(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = `p-4 rounded-xl shadow-lg border text-xs font-bold flex items-center space-x-3 pointer-events-auto bg-white dark:bg-slate-800 text-slate-800 dark:text-white transition-transform duration-300 translate-x-12`;
+            
+            let badgeColor = "border-primary text-primary bg-primary/10";
+            let icon = "fa-info-circle";
+            if (type === 'success') {
+                badgeColor = "border-emerald-500 text-emerald-500 bg-emerald-500/10";
+                icon = "fa-check-circle";
+            } else if (type === 'error') {
+                badgeColor = "border-rose-500 text-rose-500 bg-rose-500/10";
+                icon = "fa-exclamation-triangle";
+            }
+            
+            toast.classList.add(...badgeColor.split(' '));
+            toast.innerHTML = `<i class="fa-solid ${icon} text-lg"></i><span>${message}</span>`;
+            
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.classList.remove('translate-x-12');
+            }, 50);
+
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-x-12');
+                setTimeout(() => toast.remove(), 300);
+            }, 4000);
+        }
+
+        /* ==========================================
+           7. DYNAMIC COURSES RENDERING ENGINE & FILTERS
+           ========================================== */
+        function renderDynamicCourses() {
+            const grid = document.getElementById('courses-grid');
+            if(!grid) return;
+            
+            const query = document.getElementById('course-search-input').value.toLowerCase();
+            const selectedCategory = document.getElementById('filter-category').value;
+            const selectedLevel = document.getElementById('filter-level').value;
+
+            // Clear catalog
+            grid.innerHTML = "";
+
+            const filtered = COURSE_DATABASE.filter(item => {
+                const matchesQuery = item.title.toLowerCase().includes(query) || item.desc.toLowerCase().includes(query);
+                const matchesCategory = selectedCategory === "all" || item.category === selectedCategory;
+                const matchesLevel = selectedLevel === "all" || item.level === selectedLevel;
+                return matchesQuery && matchesCategory && matchesLevel;
+            });
+
+            if(filtered.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full text-center py-12">
+                        <i class="fa-solid fa-folder-open text-4xl text-slate-400 mb-2"></i>
+                        <h4 class="font-bold text-slate-600 dark:text-slate-400">No courses match your active search terms</h4>
+                    </div>
+                `;
+                return;
+            }
+
+            filtered.forEach(item => {
+                const card = document.createElement('div');
+                card.className = "bg-white dark:bg-slate-800 rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-700 flex flex-col justify-between hover:shadow-xl transition-all";
+                card.innerHTML = `
+                    <div>
+                        <!-- Embedded Visual SVG Course Art -->
+                        <div class="w-full h-40 bg-gradient-to-tr from-primary/10 to-secondary/10 flex items-center justify-center relative">
+                            <span class="absolute top-3 right-3 text-[10px] bg-primary text-white font-extrabold tracking-widest px-2.5 py-0.5 rounded-full uppercase">${item.level}</span>
+                            <div class="text-center">
+                                <i class="fa-solid fa-laptop-code text-4xl text-primary/80"></i>
+                                <span class="block text-xs font-semibold mt-2 text-slate-500">${item.duration} syllabus</span>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="font-bold text-lg text-slate-900 dark:text-white">${item.title}</h3>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 mt-2 leading-relaxed">${item.desc}</p>
+                        </div>
+                    </div>
+                    <div class="p-6 border-t border-slate-100 dark:border-slate-700 flex items-center justify-between">
+                        <span class="text-sm font-extrabold text-slate-900 dark:text-white">${item.price}</span>
+                        <button onclick="triggerWhatsAppRegistration('${item.title}')" class="bg-gradient-to-r from-primary to-secondary text-white text-xs font-bold px-4 py-2.5 rounded-xl hover:opacity-90 flex items-center gap-1.5 transition-all">
+                            <i class="fa-brands fa-whatsapp text-sm"></i>
+                            <span>Register Now</span>
+                        </button>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // Add Search Event listeners
+        document.getElementById('course-search-input').addEventListener('input', renderDynamicCourses);
+        document.getElementById('filter-category').addEventListener('change', renderDynamicCourses);
+        document.getElementById('filter-level').addEventListener('change', renderDynamicCourses);
+
+        /* ==========================================
+           8. DYNAMIC BOOTCAMPS RENDERING ENGINE
+           ========================================== */
+        function renderDynamicBootcamps() {
+            const container = document.getElementById('bootcamp-container');
+            if(!container) return;
+            container.innerHTML = "";
+
+            BOOTCAMP_DATABASE.forEach(item => {
+                const card = document.createElement('div');
+                card.className = "bg-white dark:bg-slate-800 p-6 rounded-2xl border border-slate-200 dark:border-slate-700 relative overflow-hidden flex flex-col justify-between hover:shadow-xl transition-all";
+                card.innerHTML = `
+                    <div>
+                        <span class="absolute -top-1 -right-1 bg-secondary text-white font-extrabold text-[8px] uppercase px-4 py-2 rounded-bl-xl tracking-widest">BOOTCAMP</span>
+                        <span class="text-xs font-bold text-slate-400 uppercase tracking-widest">${item.duration} - Daily Immersive</span>
+                        <h3 class="font-display text-xl font-bold text-slate-900 dark:text-white mt-2">${item.title}</h3>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-3 leading-relaxed">${item.desc}</p>
+                    </div>
+                    <div class="mt-6 border-t border-slate-100 dark:border-slate-700 pt-4 flex justify-between items-center">
+                        <span class="text-xs bg-slate-100 dark:bg-slate-700 font-bold text-slate-500 dark:text-slate-300 px-3 py-1 rounded-full">${item.level}</span>
+                        <button onclick="triggerWhatsAppRegistration('${item.title}')" class="bg-gradient-to-r from-primary to-secondary text-white text-xs font-bold px-4 py-2 rounded-xl flex items-center gap-1">
+                            <i class="fa-brands fa-whatsapp"></i>
+                            <span>Enroll Now</span>
+                        </button>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        /* ==========================================
+           9. PORTFOLIO & GALLERY ENGINES
+           ========================================== */
+        function renderDynamicProjects(filterType) {
+            const container = document.getElementById('projects-container');
+            if(!container) return;
+            container.innerHTML = "";
+
+            const filtered = filterType === 'all' ? PROJECT_DATABASE : PROJECT_DATABASE.filter(p => p.category === filterType);
+            filtered.forEach(p => {
+                const card = document.createElement('div');
+                card.className = "bg-white dark:bg-slate-800 rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-700 hover:scale-[1.02] transition-all flex flex-col justify-between";
+                card.innerHTML = `
+                    <div class="p-6">
+                        <span class="text-[9px] bg-accent/20 text-accent font-extrabold tracking-widest uppercase px-2 py-0.5 rounded-full">${p.category} platform</span>
+                        <h3 class="font-bold text-slate-900 dark:text-white text-lg mt-3">${p.title}</h3>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-2 leading-relaxed">${p.desc}</p>
+                    </div>
+                    <div class="p-6 border-t border-slate-100 dark:border-slate-700 bg-slate-50/50 dark:bg-[#161B26] flex justify-between items-center">
+                        <span class="text-xs text-slate-400"><i class="fa-regular fa-user mr-1"></i> Student Capstone</span>
+                        <button onclick="createToast('Mock interactive view loaded successfully', 'success')" class="text-xs font-bold text-primary dark:text-secondary flex items-center gap-1 hover:underline">
+                            <span>Interactive Preview</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                        </button>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        // Add filter event listeners
+        document.querySelectorAll('.project-filter-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                document.querySelectorAll('.project-filter-btn').forEach(b => b.className = "project-filter-btn px-5 py-2.5 rounded-full text-xs font-bold transition-all bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300");
+                e.currentTarget.className = "project-filter-btn px-5 py-2.5 rounded-full text-xs font-bold transition-all bg-primary text-white";
+                renderDynamicProjects(e.currentTarget.getAttribute('data-filter'));
+            });
+        });
+
+        function renderDynamicGallery(filterType) {
+            const container = document.getElementById('gallery-container');
+            if(!container) return;
+            container.innerHTML = "";
+
+            const filtered = filterType === 'all' ? GALLERY_DATABASE : GALLERY_DATABASE.filter(g => g.category === filterType);
+            filtered.forEach(g => {
+                const item = document.createElement('div');
+                item.className = "relative rounded-2xl overflow-hidden aspect-video bg-slate-950 flex items-center justify-center group";
+                item.innerHTML = `
+                    <div class="absolute inset-0 bg-gradient-to-tr from-slate-900/90 to-transparent z-10"></div>
+                    <!-- Custom clean SVG art placeholdered backgrounds to meet absolute asset optimization standards -->
+                    <svg class="absolute inset-0 w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="grad-${g.title.replace(/\s+/g, '')}" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:${g.svgColor};stop-opacity:0.6" />
+                                <stop offset="100%" style="stop-color:#020617;stop-opacity:1" />
+                            </linearGradient>
+                        </defs>
+                        <rect width="100%" height="100%" fill="url(#grad-${g.title.replace(/\s+/g, '')})" />
+                        <circle cx="50%" cy="50%" r="40" fill="${g.svgColor}" opacity="0.3" />
+                    </svg>
+                    <div class="relative z-20 text-center p-4">
+                        <i class="fa-solid fa-camera-retro text-3xl text-white/40 mb-2 block group-hover:scale-110 transition-all"></i>
+                        <span class="block text-sm font-extrabold text-white">${g.title}</span>
+                        <span class="inline-block mt-2 text-[9px] bg-white/20 text-white font-bold uppercase tracking-widest px-2.5 py-0.5 rounded-full">${g.category}</span>
+                    </div>
+                `;
+                container.appendChild(item);
+            });
+        }
+
+        document.querySelectorAll('.gallery-filter-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                document.querySelectorAll('.gallery-filter-btn').forEach(b => b.className = "gallery-filter-btn px-5 py-2 rounded-full text-xs font-bold transition-all bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300");
+                e.currentTarget.className = "gallery-filter-btn px-5 py-2 rounded-full text-xs font-bold transition-all bg-primary text-white";
+                renderDynamicGallery(e.currentTarget.getAttribute('data-filter'));
+            });
+        });
+
+        /* ==========================================
+           10. ACADEMY NEWS BLOG RENDERER
+           ========================================== */
+        const BLOG_ARTICLES = [
+            { title: "Building SaaS Solutions with Vanilla JS in 2026", date: "July 12, 2026", desc: "How leveraging simple clean DOM manipulation yields rapid development cycles and blazing performance profiles." },
+            { title: "Hardening Your Local Linux Box Against Vulnerability Mapping", date: "July 08, 2026", desc: "Practical terminal setups to analyze routing interfaces and configure secure firewall permissions effortlessly." },
+            { title: "AI Predictive Modeling in Retail Logistics", date: "June 24, 2026", desc: "Discover our latest student-built capstone project automating warehouse routing maps using Python neural networks." }
+        ];
+
+        function renderDynamicBlogArticles() {
+            const container = document.getElementById('blog-container');
+            if(!container) return;
+            container.innerHTML = "";
+
+            BLOG_ARTICLES.forEach(item => {
+                const card = document.createElement('div');
+                card.className = "bg-white dark:bg-slate-800 p-6 rounded-2xl border border-slate-200 dark:border-slate-700 hover:shadow-lg transition-all flex flex-col justify-between";
+                card.innerHTML = `
+                    <div>
+                        <span class="text-[10px] text-primary dark:text-secondary font-bold">${item.date}</span>
+                        <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white mt-2 hover:text-primary transition-colors cursor-pointer">${item.title}</h3>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-2 leading-relaxed">${item.desc}</p>
+                    </div>
+                    <button onclick="createToast('Simulating reading full blog article...', 'info')" class="text-xs font-bold text-slate-900 dark:text-white hover:text-primary dark:hover:text-secondary mt-6 flex items-center gap-1 self-start transition-colors">
+                        <span>Read Full Article</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        /* ==========================================
+           11. ACCORDION CONFIGURATOR & CONTACT ACTIONS
+           ========================================== */
+        function renderDynamicFAQs() {
+            const group = document.getElementById('faq-accordion-group');
+            if(!group) return;
+            group.innerHTML = "";
+
+            FAQ_DATABASE.forEach((item, index) => {
+                const wrapper = document.createElement('div');
+                wrapper.className = "bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 overflow-hidden";
+                wrapper.innerHTML = `
+                    <button onclick="toggleAccordion(${index})" class="w-full p-5 text-left flex justify-between items-center font-bold text-slate-950 dark:text-white text-sm sm:text-base">
+                        <span>${item.q}</span>
+                        <i id="faq-icon-${index}" class="fa-solid fa-circle-chevron-down text-slate-400 transition-transform"></i>
+                    </button>
+                    <div id="faq-ans-${index}" class="hidden px-5 pb-5 text-xs sm:text-sm text-slate-500 dark:text-slate-400 leading-relaxed border-t border-slate-50 dark:border-slate-700/50 pt-3">
+                        ${item.a}
+                    </div>
+                `;
+                group.appendChild(wrapper);
+            });
+        }
+
+        function toggleAccordion(index) {
+            const ans = document.getElementById(`faq-ans-${index}`);
+            const icon = document.getElementById(`faq-icon-${index}`);
+            
+            if (ans.classList.contains('hidden')) {
+                ans.classList.remove('hidden');
+                icon.classList.add('rotate-180');
+            } else {
+                ans.classList.add('hidden');
+                icon.classList.remove('rotate-180');
+            }
+        }
+
+        function handleContactUsSubmit(e) {
+            e.preventDefault();
+            createToast("Message processing & sending safely to OceanGate database channels...", "success");
+            e.target.reset();
+        }
+
+        function handleNewsletterSubmit(e) {
+            e.preventDefault();
+            createToast("Successfully subscribed to OceanGate Newsletter Hub!", "success");
+            e.target.reset();
+        }
+
+        function handleCorporateProposal(e) {
+            e.preventDefault();
+            createToast("Corporate Request Proposal lodged successfully! An advisor will call you.", "success");
+            e.target.reset();
+        }
+
+        /* ==========================================
+           12. ADMISSION PORTFOLIO FORM SIMULATOR
+           ========================================== */
+        function handleAdmissionSubmit(e) {
+            e.preventDefault();
+            
+            // Hide application form fields
+            document.getElementById('admission-app-form').classList.add('hidden');
+            
+            // Render interactive congratulations screen
+            document.getElementById('admission-success-card').classList.remove('hidden');
+
+            // Record dynamic mock registration locally
+            const studentRecord = {
+                name: document.getElementById('adm-fullname').value,
+                course: document.getElementById('adm-course').value,
+                mode: document.getElementById('adm-mode').value,
+                date: new Date().toLocaleDateString(),
+                status: "PENDING PROCESS"
+            };
+
+            const existingRecords = JSON.parse(localStorage.getItem('oceanGateStudents') || '[]');
+            existingRecords.push(studentRecord);
+            localStorage.setItem('oceanGateStudents', JSON.stringify(existingRecords));
+
+            createToast("Admission Application filed on Local Registry!", "success");
+        }
+
+        function resetAdmissionForm() {
+            document.getElementById('admission-app-form').reset();
+            document.getElementById('admission-app-form').classList.remove('hidden');
+            document.getElementById('admission-success-card').classList.add('hidden');
+        }
+
+        /* ==========================================
+           13. STUDENT PORTAL DATA STATE SIMULATION
+           ========================================== */
+        function handlePortalLogin(e) {
+            e.preventDefault();
+            const matricId = document.getElementById('portal-id').value;
+            
+            // Authenticate state
+            document.getElementById('portal-lockscreen').classList.add('hidden');
+            document.getElementById('portal-authenticated-view').classList.remove('hidden');
+            document.getElementById('student-name-badge').innerText = matricId.toUpperCase();
+            
+            localStorage.setItem('oceanGateActiveStudent', matricId);
+            createToast(`Successfully logged into ${matricId} Portal Sandbox.`, 'success');
+        }
+
+        function handlePortalLogout() {
+            document.getElementById('portal-authenticated-view').classList.add('hidden');
+            document.getElementById('portal-lockscreen').classList.remove('hidden');
+            localStorage.removeItem('oceanGateActiveStudent');
+            createToast("Student Portal session logged out.", "info");
+        }
+
+        // Add Tab event listeners inside Portal view panel
+        document.querySelectorAll('.portal-menu-tab').forEach(tab => {
+            tab.addEventListener('click', (e) => {
+                document.querySelectorAll('.portal-menu-tab').forEach(t => t.className = "portal-menu-tab w-full text-left px-4 py-3 rounded-xl text-sm font-bold text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-700");
+                e.currentTarget.className = "portal-menu-tab w-full text-left px-4 py-3 rounded-xl text-sm font-bold bg-primary text-white";
+                
+                // Switch panel targets
+                const target = e.currentTarget.getAttribute('data-target');
+                document.querySelectorAll('.portal-sub-view').forEach(v => v.classList.add('hidden'));
+                document.getElementById(`sub-${target}`).classList.remove('hidden');
+            });
+        });
+
+        /* ==========================================
+           14. ADMIN COHORTS SYSTEM TABLE SIMULATOR
+           ========================================== */
+        const DEFAULT_STUDENTS = [
+            { name: "Sola Bakare", course: "Full Stack Web Engineering", mode: "Physical Labs Campus", date: "07/14/2026", status: "APPROVED COHORT" },
+            { name: "Amara Nwachukwu", course: "Artificial Intelligence Pro", mode: "Online Live Remote Hybrid", date: "07/15/2026", status: "PENDING PROCESS" }
+        ];
+
+        function initStudentRegistrationMockDB() {
+            if(!localStorage.getItem('oceanGateStudents')) {
+                localStorage.setItem('oceanGateStudents', JSON.stringify(DEFAULT_STUDENTS));
+            }
+            renderAdminStudentRoll();
+        }
+
+        function handleAdminLogin(e) {
+            e.preventDefault();
+            const adminId = document.getElementById('admin-id').value;
+            const pass = document.getElementById('admin-password').value;
+
+            if(adminId === 'admin' && pass === 'admin123') {
+                document.getElementById('admin-lockscreen').classList.add('hidden');
+                document.getElementById('admin-authenticated-view').classList.remove('hidden');
+                createToast("Admin workspace successfully unlocked.", "success");
+                renderAdminStudentRoll();
+            } else {
+                createToast("Invalid master administrative key.", "error");
+            }
+        }
+
+        function handleAdminLogout() {
+            document.getElementById('admin-authenticated-view').classList.add('hidden');
+            document.getElementById('admin-lockscreen').classList.remove('hidden');
+            createToast("Admin lock active.", "info");
+        }
+
+        function renderAdminStudentRoll() {
+            const body = document.getElementById('admin-student-table-body');
+            if(!body) return;
+            body.innerHTML = "";
+
+            const records = JSON.parse(localStorage.getItem('oceanGateStudents') || '[]');
+            records.forEach((student, index) => {
+                const tr = document.createElement('tr');
+                tr.className = "hover:bg-slate-50 dark:hover:bg-slate-700/50 transition-colors";
+                tr.innerHTML = `
+                    <td class="p-4 font-bold text-slate-900 dark:text-white">${student.name}</td>
+                    <td class="p-4 text-xs">${student.course}</td>
+                    <td class="p-4 text-xs text-slate-400">${student.mode}</td>
+                    <td class="p-4 text-xs">${student.date}</td>
+                    <td class="p-4">
+                        <span class="px-3 py-1 rounded-full text-[10px] font-bold ${student.status === 'APPROVED COHORT' ? 'bg-emerald-100 text-emerald-600' : 'bg-amber-100 text-amber-600'}">
+                            ${student.status}
+                        </span>
+                    </td>
+                    <td class="p-4 flex gap-2">
+                        <button onclick="approveStudentAdmission(${index})" class="text-xs bg-emerald-500 hover:bg-emerald-600 text-white p-1.5 rounded-lg" title="Approve"><i class="fa-solid fa-check"></i></button>
+                        <button onclick="deleteStudentAdmission(${index})" class="text-xs bg-rose-500 hover:bg-rose-600 text-white p-1.5 rounded-lg" title="Delete"><i class="fa-solid fa-trash-can"></i></button>
+                    </td>
+                `;
+                body.appendChild(tr);
+            });
+        }
+
+        function approveStudentAdmission(index) {
+            const records = JSON.parse(localStorage.getItem('oceanGateStudents') || '[]');
+            records[index].status = "APPROVED COHORT";
+            localStorage.setItem('oceanGateStudents', JSON.stringify(records));
+            renderAdminStudentRoll();
+            createToast("Cohort admission approved!", "success");
+        }
+
+        function deleteStudentAdmission(index) {
+            const records = JSON.parse(localStorage.getItem('oceanGateStudents') || '[]');
+            records.splice(index, 1);
+            localStorage.setItem('oceanGateStudents', JSON.stringify(records));
+            renderAdminStudentRoll();
+            createToast("Admission dossier cleared.", "info");
+        }
+
+        function simulateAddStudent() {
+            const simulatedNames = ["Chinedu Okafor", "Fatima Yusuf", "Tunde Balogun", "Kemi Adesina"];
+            const courses = ["Enterprise Cyber Security", "Full Stack Web Engineering", "Python & AI Science"];
+            
+            const randName = simulatedNames[Math.floor(Math.random() * simulatedNames.length)];
+            const randCourse = courses[Math.floor(Math.random() * courses.length)];
+
+            const mockRecord = {
+                name: randName,
+                course: randCourse,
+                mode: "Physical Labs Campus",
+                date: new Date().toLocaleDateString(),
+                status: "PENDING PROCESS"
+            };
+
+            const records = JSON.parse(localStorage.getItem('oceanGateStudents') || '[]');
+            records.push(mockRecord);
+            localStorage.setItem('oceanGateStudents', JSON.stringify(records));
+            renderAdminStudentRoll();
+            createToast("Simulated application created!", "success");
+        }
+
+        /* ==========================================
+           15. AI ADVISORY CHATBOT ENGINE
+           ========================================== */
+        const CHATBOT_RULES = [
+            { keys: ["duration", "how long", "weeks"], resp: "Most core professional courses run for 8-12 weeks. Bootcamps run for 16-24 weeks of fully immersive sprint work." },
+            { keys: ["fees", "cost", "price", "how much", "tuition"], resp: "Admission plans start at ₦120,000 for Starter Single modules, and up to ₦250,000 for Professional Careers Tracks." },
+            { keys: ["where", "address", "location", "lagos", "office"], resp: "OceanGate Tech Academy physical lab hub is situated proudly in Festac Town, Lagos State, Nigeria." },
+            { keys: ["online", "remote", "zoom"], resp: "Yes! We run robust hybrid platforms giving virtual cohorts live, step-by-step remote server workspaces." },
+            { keys: ["course", "learn", "specialty"], resp: "We train expert software engineers, AI developers, UX designers, and penetration auditors. Explore our database under the 'Courses' screen!" },
+            { keys: ["kids", "child", "scratch"], resp: "We operate a specialized holiday creative computing track teaching children ages 6-15 fundamental logic structures." }
+        ];
+
+        const chatbotToggle = document.getElementById('chatbot-toggle-btn');
+        const chatbotClose = document.getElementById('chatbot-close-btn');
+        const chatbotWindow = document.getElementById('chatbot-window');
+        const chatbotInput = document.getElementById('chatbot-input');
+        const chatbotSend = document.getElementById('chatbot-send-btn');
+        const chatbotLogs = document.getElementById('chatbot-logs');
+
+        // Toggle Expand Chat window
+        chatbotToggle.addEventListener('click', () => {
+            chatbotWindow.classList.toggle('hidden');
+            if(!chatbotWindow.classList.contains('hidden') && chatbotLogs.innerHTML.trim() === "") {
+                loadInitialChatMessages();
+            }
+        });
+
+        chatbotClose.addEventListener('click', () => {
+            chatbotWindow.classList.add('hidden');
+        });
+
+        function loadInitialChatMessages() {
+            // Load saved conversation memory or seed defaults
+            const savedLogs = localStorage.getItem('oceanGateChatLogs');
+            if (savedLogs) {
+                chatbotLogs.innerHTML = savedLogs;
+                scrollChatToBottom();
+            } else {
+                appendChatbotMessage("assistant", "👋 Welcome to OceanGate Tech Academy! How can I help you today?");
+            }
+        }
+
+        function appendChatbotMessage(sender, text) {
+            const wrapper = document.createElement('div');
+            wrapper.className = `flex ${sender === 'user' ? 'justify-end' : 'justify-start'} animate-fadeIn`;
+            
+            const inner = document.createElement('div');
+            inner.className = `max-w-[85%] p-3 rounded-2xl text-xs leading-relaxed ${sender === 'user' ? 'bg-primary text-white rounded-tr-none' : 'bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-100 rounded-tl-none'}`;
+            inner.innerText = text;
+            
+            wrapper.appendChild(inner);
+            chatbotLogs.appendChild(wrapper);
+            scrollChatToBottom();
+
+            // Save conversation memory locally
+            localStorage.setItem('oceanGateChatLogs', chatbotLogs.innerHTML);
+        }
+
+        function scrollChatToBottom() {
+            chatbotLogs.scrollTop = chatbotLogs.scrollHeight;
+        }
+
+        function processBotResponse(userText) {
+            const normalized = userText.toLowerCase();
+            let botReply = "I'm sorry, I don't have that information at the moment. Please click the WhatsApp button below to chat directly with an OceanGate Tech Academy representative.";
+
+            for (let rule of CHATBOT_RULES) {
+                if (rule.keys.some(key => normalized.includes(key))) {
+                    botReply = rule.resp;
+                    break;
+                }
+            }
+
+            // Append with subtle artificial typing delay
+            const typingWrap = document.createElement('div');
+            typingWrap.className = "flex justify-start text-slate-400 italic text-[10px] animate-pulse";
+            typingWrap.innerText = "OceanGate AI is processing...";
+            chatbotLogs.appendChild(typingWrap);
+            scrollChatToBottom();
+
+            setTimeout(() => {
+                typingWrap.remove();
+                appendChatbotMessage("assistant", botReply);
+            }, 600);
+        }
+
+        function handleUserChatSubmit() {
+            const text = chatbotInput.value.trim();
+            if(!text) return;
+
+            appendChatbotMessage("user", text);
+            chatbotInput.value = "";
+            processBotResponse(text);
+        }
+
+        chatbotSend.addEventListener('click', handleUserChatSubmit);
+        chatbotInput.addEventListener('keydown', (e) => {
+            if(e.key === 'Enter') handleUserChatSubmit();
+        });
+
+        // Quick replies actions processing loop
+        document.querySelectorAll('.quick-reply-pill').forEach(pill => {
+            pill.addEventListener('click', (e) => {
+                const query = e.currentTarget.getAttribute('data-query');
+                appendChatbotMessage("user", query);
+                processBotResponse(query);
+            });
+        });
+    </script>
+</body>
+</html>
